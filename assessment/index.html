@@ -105,7 +105,7 @@ pageCss: |2
       .team-layout { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 440px; gap: 24px; padding: 24px 32px; align-items: start; }
       @media (max-width: 960px) { .team-layout { grid-template-columns: 1fr; } }
       #team-member-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
-      #team-member-list.multi-col { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+      #team-member-list.multi-col { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }
       .member-card { border: 1px solid var(--border); border-radius: var(--shape-md); padding: 14px 16px; background: var(--surface); }
       .member-card-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
       .member-card-header { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
@@ -115,7 +115,7 @@ pageCss: |2
       .score-chip { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: var(--fs-assess-chip); }
       .score-chip-label { color: var(--muted); flex: 1; }
       .score-chip-bar { width: 48px; height: 5px; background: var(--score-0); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
-      .score-chip-bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+      .score-chip-bar-fill { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
       .score-chip-val { min-width: 18px; text-align: right; font-family: var(--ff-mono); font-weight: 500; color: var(--accent); font-size: var(--fs-assess-chip-val); }
       .member-profile { font-family: var(--ff-mono); font-size: var(--fs-assess-desc); color: var(--accent); position: relative; cursor: default; border-bottom: 1px dotted var(--accent); }
       /* Tooltips (WCAG 1.4.13): shown on hover or focus, stay up while the pointer moves onto
@@ -168,13 +168,17 @@ pageCss: |2
       .gap-bar { height: 100%; border-radius: 3px; transition: width 0.3s; }
 
       /* ── Toast ── */
+      /* Snackbar (M3): inverse surface. Hidden with opacity (not visibility) when idle, so nothing peeks in
+         on tall viewports and screen readers still hear the live region update. */
       .toast {
-        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px);
-        background: var(--surface); color: var(--emerald); padding: 12px 22px; border-radius: var(--shape-sm); border: 1px solid var(--border);
-        font-family: var(--ff-mono); font-size: var(--fs-assess-toast); font-weight: 400; box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-        transition: transform 0.25s ease; z-index: 1000; pointer-events: none; letter-spacing: 0.04em;
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0;
+        max-width: calc(100vw - 32px); background: var(--silver); color: var(--bg); padding: 14px 20px; border-radius: var(--shape-xs);
+        font-family: var(--ff-mono); font-size: var(--fs-assess-toast); font-weight: 500; box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+        transition: transform var(--spring-fast-dur) var(--spring-fast), opacity 0.15s var(--ease-out);
+        z-index: 1000; pointer-events: none; letter-spacing: 0.02em;
       }
-      .toast.show { transform: translateX(-50%) translateY(0); }
+      .toast.show { transform: translateX(-50%); opacity: 1; }
+      @media (prefers-reduced-motion: reduce) { .toast { transition: opacity 0.15s; } }
 
 
   /* ── Modal content typography ── */
@@ -848,7 +852,7 @@ function renderTeamMembers() {
     var who = escapeHtml(m.name || "Evaluator " + (i+1));
     html += '<div class="member-card' + (enabled ? '' : ' disabled') + '">' +
       '<div class="member-card-title">' +
-        '<span class="member-name-display" style="color:' + color + '">' + who + '</span>' +
+        '<span class="member-name-display" style="color:' + color.replace(/,\s*0\.9\)$/, ",1)") + '">' + who + '</span>' +
         '<span class="member-profile has-tip" tabindex="0" data-tooltip="' + prof.desc + '">' + prof.label + '<span class="sr-only">: ' + prof.desc + '</span></span>' +
       '</div>' +
       '<div class="member-card-header">' +
