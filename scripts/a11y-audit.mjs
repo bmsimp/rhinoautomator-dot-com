@@ -48,6 +48,22 @@ const STATES = [
         await p.waitForTimeout(300);
       }
     } },
+  { page: '/assessment/', name: 'member menu open', run: async p => {
+      await p.click('#add-assessment-btn');
+      await p.fill('#wizard-name', 'Audit One');
+      for (let i = 0; i < 9; i++) await p.click('#wizard-next');
+      await p.click('text=See the team');
+      await p.waitForTimeout(300);
+      await p.click('#mc-btn-0');
+    } },
+  { page: '/assessment/', name: 'clear team dialog open', run: async p => {
+      await p.click('#add-assessment-btn');
+      await p.fill('#wizard-name', 'Audit One');
+      for (let i = 0; i < 9; i++) await p.click('#wizard-next');
+      await p.click('text=See the team');
+      await p.waitForTimeout(300);
+      await p.click('#clear-team-btn');
+    } },
   { page: '/assessment/', name: 'report dialog open', run: p => p.click('text=Generate Report') },
   { page: '/assessment/', name: 'how-to dialog open', run: p => p.click('[aria-label="How to use this tool"]') },
   { page: '/framework/', name: 'first archetype expanded', run: p => p.click('#arch-1 .arch-card-trigger') },

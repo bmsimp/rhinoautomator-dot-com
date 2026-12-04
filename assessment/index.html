@@ -99,6 +99,10 @@ pageCss: |2
       /* Hover and press come from the shared .btn state layer in tokens.css */
       .btn-success { background-color: var(--emerald); color: var(--bg); border: none; }
       .btn-danger { background-color: transparent; color: var(--risk-text); border: 1.5px solid var(--risk); }
+      /* Text button (M3): no container until hovered; used for low-emphasis and destructive-but-rare actions */
+      .btn-text { background-color: transparent; border: 1.5px solid transparent; color: var(--muted); }
+      .btn-text.danger { color: var(--risk-text); }
+      .action-row .btn-text { margin-left: auto; }
       .controls-header { flex-direction: column; align-items: flex-start; gap: 14px; }
 
       /* ── Team Tab ── */
@@ -106,11 +110,43 @@ pageCss: |2
       @media (max-width: 960px) { .team-layout { grid-template-columns: 1fr; } }
       #team-member-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
       #team-member-list.multi-col { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }
-      .member-card { border: 1px solid var(--border); border-radius: var(--shape-md); padding: 14px 16px; background: var(--surface); }
-      .member-card-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-      .member-card-header { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
-      .member-name-display { font-family: var(--ff-display); font-weight: 400; font-size: var(--fs-assess-name); letter-spacing: 0.04em; }
-      .member-total { font-family: var(--ff-mono); font-size: var(--fs-assess-desc); color: var(--muted); letter-spacing: 0.04em; }
+      /* Member card (M3): leads with who and their total; the switch stays visible, Edit and Remove
+         live in a menu behind the more button */
+      .member-card { border: 1px solid var(--border); border-radius: var(--shape-lg); padding: 14px 12px 12px 18px; background: var(--surface); transition: opacity 0.2s var(--ease-out); }
+      .mc-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid var(--border); }
+      .mc-id { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+      .member-name-display { font-family: var(--ff-display); font-weight: 400; font-size: 1.5rem; line-height: 1; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+      @media (max-width: 520px) {
+        /* Phone: name, total, switch and menu share the top row; the profile gets its own row */
+        .mc-head { display: grid; grid-template-columns: 1fr auto auto auto; row-gap: 6px; }
+        .mc-id { display: contents; }
+        .mc-id .member-profile { grid-row: 2; grid-column: 1 / -1; justify-self: start; }
+      }
+      .mc-total { display: flex; align-items: baseline; gap: 1px; font-family: var(--ff-display); color: var(--text); white-space: nowrap; }
+      .mc-total-num { font-size: 1.75rem; line-height: 1; letter-spacing: 0.02em; }
+      .mc-total-of { font-size: 0.95rem; color: var(--muted); letter-spacing: 0.04em; }
+      /* Icon button: 40px round target with a state layer */
+      .icon-btn { width: 40px; height: 40px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--shape-full); background: transparent; color: var(--muted); cursor: pointer; transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out); }
+      .icon-btn:hover, .icon-btn[aria-expanded="true"] { background-color: var(--state-hover); color: var(--text); }
+      .icon-btn:active { background-color: var(--state-press); }
+      .icon-btn svg { width: 20px; height: 20px; }
+      .mc-menu { position: relative; }
+      .mc-menu-list {
+        display: none; position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; min-width: 168px; padding: 6px;
+        background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--shape-lg); box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        opacity: 0; transform: translateY(-6px) scale(0.94); transform-origin: top right;
+        transition: opacity 0.15s var(--ease-out), transform var(--spring-fast-dur) var(--spring-fast), display var(--spring-fast-dur) allow-discrete;
+      }
+      .mc-menu.open .mc-menu-list { display: block; opacity: 1; transform: none; }
+      @starting-style { .mc-menu.open .mc-menu-list { opacity: 0; transform: translateY(-6px) scale(0.94); } }
+      .mc-menu-list button {
+        width: 100%; min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border: 0; border-radius: var(--shape-md);
+        background: transparent; color: var(--text); font-family: var(--ff-body); font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; cursor: pointer;
+      }
+      .mc-menu-list button svg { width: 18px; height: 18px; color: var(--muted); }
+      .mc-menu-list button:hover, .mc-menu-list button:focus-visible { background-color: var(--state-hover); }
+      .mc-menu-list button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+      .mc-menu-list button.danger, .mc-menu-list button.danger svg { color: var(--risk-text); }
       .member-scores { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 2px 12px; margin-top: 8px; }
       .score-chip { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: var(--fs-assess-chip); }
       .score-chip-label { color: var(--muted); flex: 1; }
@@ -214,6 +250,8 @@ pageCss: |2
         .modal-overlay.open .modal { transform: translateY(12px) scale(0.94); }
       }
       .modal { background: var(--surface); border-radius: var(--shape-xxl); overflow: hidden; border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(0,0,0,0.5); width: 500px; max-width: 95vw; }
+      .modal.modal-narrow { width: 420px; }
+      .clear-desc { color: var(--muted); line-height: 1.55; margin: 0; }
       .modal-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
       .modal-header h3 { font-family: var(--ff-display); font-size: var(--fs-assess-h2); font-weight: 400; letter-spacing: 0.05em; }
       .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1; width: 40px; height: 40px; margin: -8px -10px -8px 0; border-radius: 50%; }
@@ -269,10 +307,19 @@ pageCss: |2
       .opt-group { margin-bottom: 18px; }
       .opt-group:last-child { margin-bottom: 0; }
       .opt-group-label { font-family: var(--ff-mono); font-weight: 500; font-size: var(--fs-assess-hint); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; }
-      .opt-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+      /* Options are selectable cards (M3): the whole card is the hit area, the chosen one is tinted */
+      .opt-row { position: relative; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; padding: 14px 16px;
+        border: 1px solid var(--outline); border-radius: var(--shape-md);
+        transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out); }
       .opt-row:last-child { margin-bottom: 0; }
-      .opt-row input { margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+      .opt-row:hover { background-color: var(--state-hover); }
+      .opt-row:has(input:checked) { border-color: var(--primary); background-color: var(--primary-container); }
+      .opt-row:has(input:checked) .opt-label-text span { color: var(--on-primary-container); }
+      .opt-row:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+      .opt-row input { margin-top: 3px; flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+      .opt-row input:focus-visible { outline: none; }
       .opt-label-text { display: block; cursor: pointer; }
+      .opt-label-text::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
       .opt-label-text strong { display: block; font-size: var(--fs-assess-body); color: var(--text); cursor: pointer; }
       .opt-label-text span { font-size: var(--fs-assess-breakdown); color: var(--muted); line-height: 1.45; }
 ---
@@ -294,7 +341,7 @@ pageCss: |2
             <button class="btn btn-tonal" onclick="importTeamJSON()"><svg aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>Import</button>
             <button class="btn btn-tonal" onclick="exportTeamJSON()"><svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Export</button>
             <button class="btn btn-tonal" onclick="openPdfModal()"><svg aria-hidden="true" focusable="false"><use href="#i-report"/></svg>Generate Report</button>
-            <button class="btn btn-danger" onclick="clearTeam()">Clear All</button>
+            <button class="btn btn-text danger" id="clear-team-btn" onclick="clearTeam()">Clear All</button>
           </div>
         </div>
       </div>
@@ -326,6 +373,9 @@ pageCss: |2
     <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
     <symbol id="i-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
     <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   </defs>
 </svg>
@@ -392,6 +442,23 @@ pageCss: |2
     <div class="modal-footer">
       <button class="btn btn-outline-silver" onclick="closePdfModal()">Cancel</button>
       <button class="btn btn-primary" onclick="doGenerateReport()"><svg aria-hidden="true" focusable="false"><use href="#i-report"/></svg>Generate Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- Clear team confirmation -->
+<div class="modal-overlay" id="clear-modal">
+  <div class="modal modal-narrow" role="alertdialog" aria-modal="true" aria-labelledby="clear-title" aria-describedby="clear-desc">
+    <div class="modal-header">
+      <h3 id="clear-title">Clear the whole team?</h3>
+      <button class="modal-close" onclick="closeDialog('clear-modal')" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p id="clear-desc" class="clear-desc"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline-silver" id="clear-cancel" onclick="closeDialog('clear-modal')">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmClearTeam()"><svg aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Clear team</button>
     </div>
   </div>
 </div>
@@ -570,6 +637,8 @@ var SHORT_LABELS = [
   "Human & Org.", "Strategic & Vision"
 ];
 
+// Short one-word axis names, shared by the team radar and the completion-screen radar
+var RESULT_LABELS = ["Process", "Problem", "Design", "Comms", "Building", "Quality", "Human", "Strategy"];
 var RADAR_LABELS = [
   ["Process &","Knowledge"],
   ["Problem","Definition"],
@@ -610,7 +679,8 @@ function drawRadar(canvasId, datasets) {
 
   var TEXT  = "#F0F6FF";
   var MUTED = "#8B9EB8";
-  var GRID  = "rgba(36,48,68,0.8)";
+  var RISK  = "#F87171";   // small-text risk red: marks the team's lowest axis
+  var GRID  = "#243044";
 
   var dpr  = window.devicePixelRatio || 1;
   var wrap = canvas.parentElement;
@@ -629,19 +699,24 @@ function drawRadar(canvasId, datasets) {
 
   var ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
+  var i, j, a, x, y, r;
 
   var N    = 8;
   var cx   = W / 2;
   var cy   = CH / 2;
-  var maxR = Math.min(W, CH) * 0.30;
-  var labR = maxR * 1.38;
-  var FONT = Math.max(9, Math.round(Math.min(W, CH) * 0.031));
+  var FONT = Math.max(12, Math.round(Math.min(W, CH) * 0.034));
+  // Size the web so the widest side label still fits inside the canvas
+  ctx.font = "600 " + FONT + "px 'Barlow Condensed',sans-serif";
+  if ("letterSpacing" in ctx) ctx.letterSpacing = "0.08em";
+  var widest = 0;
+  for (i = 0; i < 8; i++) widest = Math.max(widest, ctx.measureText(RESULT_LABELS[i].toUpperCase()).width);
+  var maxR = Math.min(Math.min(W, CH) * 0.36, W / 2 - widest - 26, CH / 2 - FONT - 18);
+  var labR = maxR + 16;
   var PI2  = Math.PI * 2;
 
   ctx.clearRect(0, 0, W, H);
 
   // Grid rings
-  var i, j, a, x, y, r;
   for (i = 1; i <= 5; i++) {
     r = maxR * i / 5;
     ctx.beginPath();
@@ -655,12 +730,6 @@ function drawRadar(canvasId, datasets) {
     ctx.strokeStyle = GRID;
     ctx.lineWidth = 1;
     ctx.stroke();
-    // Ring value
-    ctx.font = Math.max(8, FONT - 2) + "px Barlow Condensed,sans-serif";
-    ctx.fillStyle = MUTED;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
-    ctx.fillText(i * 2, cx + 4, cy - r + 2);
   }
 
   // Spokes
@@ -674,10 +743,20 @@ function drawRadar(canvasId, datasets) {
     ctx.stroke();
   }
 
-  // Axis labels
-  var LH = FONT * 1.3;
-  ctx.font = FONT + "px Barlow Condensed,sans-serif";
-  ctx.fillStyle = TEXT;
+  // The team's lowest-average axis (the gap) is labelled in risk red, as on the home page
+  var gapAxis = -1;
+  if (datasets.length) {
+    var lowest = Infinity;
+    for (i = 0; i < N; i++) {
+      var sum = 0;
+      for (j = 0; j < datasets.length; j++) sum += (datasets[j].data || [])[i] || 0;
+      if (sum / datasets.length < lowest) { lowest = sum / datasets.length; gapAxis = i; }
+    }
+  }
+
+  // Axis labels: one short word each, uppercase
+  ctx.font = "600 " + FONT + "px 'Barlow Condensed',sans-serif";
+  if ("letterSpacing" in ctx) ctx.letterSpacing = "0.08em";
   ctx.textBaseline = "middle";
   for (i = 0; i < N; i++) {
     a = PI2 * i / N - Math.PI / 2;
@@ -685,12 +764,10 @@ function drawRadar(canvasId, datasets) {
     y = cy + labR * Math.sin(a);
     var cosA = Math.cos(a);
     ctx.textAlign = Math.abs(cosA) < 0.25 ? "center" : cosA > 0 ? "left" : "right";
-    var lines = RADAR_LABELS[i];
-    var baseY = y - (lines.length - 1) * LH / 2;
-    for (j = 0; j < lines.length; j++) {
-      ctx.fillText(lines[j], x, baseY + j * LH);
-    }
+    ctx.fillStyle = i === gapAxis ? RISK : MUTED;
+    ctx.fillText(RESULT_LABELS[i].toUpperCase(), x, y);
   }
+  if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
   // Data polygons
   for (var di = 0; di < datasets.length; di++) {
@@ -715,7 +792,7 @@ function drawRadar(canvasId, datasets) {
       a = PI2 * i / N - Math.PI / 2;
       r = maxR * Math.min(10, Math.max(0, data[i])) / 10;
       ctx.beginPath();
-      ctx.arc(cx + r * Math.cos(a), cy + r * Math.sin(a), 3.5, 0, PI2);
+      ctx.arc(cx + r * Math.cos(a), cy + r * Math.sin(a), 3, 0, PI2);
       ctx.fillStyle = ds.stroke || "rgba(91,122,245,0.9)";
       ctx.fill();
     }
@@ -723,8 +800,8 @@ function drawRadar(canvasId, datasets) {
 
   // Legend (multi-dataset only)
   if (datasets.length > 1) {
-    var lFontSize = 12;
-    ctx.font = lFontSize + "px Barlow Condensed,sans-serif";
+    var lFontSize = 13;
+    ctx.font = "500 " + lFontSize + "px Barlow,sans-serif";
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
     // Was "var lY = S - 14": S was never defined, so adding a second person threw and
@@ -735,7 +812,9 @@ function drawRadar(canvasId, datasets) {
       var lx = cx - (inRow * LEG_COL) / 2 + col * LEG_COL;
       var lY = CH + 4 + row * LEG_ROW + LEG_ROW / 2;
       ctx.fillStyle = datasets[di].stroke || "#5b7af5";
-      ctx.fillRect(lx, lY - 5, 10, 10);
+      ctx.beginPath();
+      ctx.arc(lx + 5, lY, 5, 0, PI2);
+      ctx.fill();
       ctx.fillStyle = TEXT;
       var lbl = (datasets[di].label || ("Eval " + (di + 1))).substring(0, 12);
       ctx.fillText(lbl, lx + 14, lY);
@@ -851,21 +930,77 @@ function renderTeamMembers() {
     var enabled = m.enabled !== false;
     var who = escapeHtml(m.name || "Evaluator " + (i+1));
     html += '<div class="member-card' + (enabled ? '' : ' disabled') + '">' +
-      '<div class="member-card-title">' +
-        '<span class="member-name-display" style="color:' + color.replace(/,\s*0\.9\)$/, ",1)") + '">' + who + '</span>' +
-        '<span class="member-profile has-tip" tabindex="0" data-tooltip="' + prof.desc + '">' + prof.label + '<span class="sr-only">: ' + prof.desc + '</span></span>' +
-      '</div>' +
-      '<div class="member-card-header">' +
-        '<span class="member-total">Total: ' + total + '/80</span>' +
-        '<button class="btn btn-outline-silver btn-sm" onclick="editMember(' + i + ')">Edit<span class="sr-only"> ' + who + '</span></button>' +
-        '<button class="btn btn-danger btn-sm" onclick="removeMember(' + i + ')">Remove<span class="sr-only"> ' + who + '</span></button>' +
+      '<div class="mc-head">' +
+        '<div class="mc-id">' +
+          '<span class="member-name-display" style="color:' + color.replace(/,\s*0\.9\)$/, ",1)") + '">' + who + '</span>' +
+          '<span class="member-profile has-tip" tabindex="0" data-tooltip="' + prof.desc + '">' + prof.label + '<span class="sr-only">: ' + prof.desc + '</span></span>' +
+        '</div>' +
+        '<div class="mc-total"><span class="sr-only">Total: </span><span class="mc-total-num">' + total + '</span><span class="mc-total-of">/80</span></div>' +
         '<span class="has-tip tip-end member-toggle-tip" data-tooltip="' + (enabled ? 'Exclude from radar and gap analysis' : 'Include in radar and gap analysis') + '"><label class="member-toggle"><input type="checkbox" role="switch" aria-label="Include ' + who + ' in radar and gap analysis"' + (enabled ? ' checked' : '') + ' onchange="toggleMember(' + i + ')"><span class="toggle-track"></span></label></span>' +
+        '<div class="mc-menu">' +
+          '<button class="icon-btn" id="mc-btn-' + i + '" aria-haspopup="menu" aria-expanded="false" aria-controls="mc-list-' + i + '" aria-label="Actions for ' + who + '"><svg aria-hidden="true" focusable="false"><use href="#i-more"/></svg></button>' +
+          '<div class="mc-menu-list" role="menu" id="mc-list-' + i + '" aria-labelledby="mc-btn-' + i + '">' +
+            '<button role="menuitem" tabindex="-1" data-act="edit" data-i="' + i + '"><svg aria-hidden="true" focusable="false"><use href="#i-edit"/></svg>Edit</button>' +
+            '<button role="menuitem" tabindex="-1" class="danger" data-act="remove" data-i="' + i + '"><svg aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove</button>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
       '<div class="member-scores">' + chips + '</div></div>';
   }
   list.innerHTML = html;
   list.classList.toggle("multi-col", teamMembers.length >= 2);
 }
+
+// ── Member action menus (WAI-ARIA APG menu button) ───────────────────────────
+function closeMemberMenus(focusBtn) {
+  var open = document.querySelectorAll(".mc-menu.open");
+  for (var i = 0; i < open.length; i++) {
+    open[i].classList.remove("open");
+    var b = open[i].querySelector(".icon-btn");
+    b.setAttribute("aria-expanded", "false");
+    if (focusBtn) b.focus();
+  }
+}
+function openMemberMenu(btn, which) {
+  closeMemberMenus(false);
+  var wrap = btn.parentElement;
+  wrap.classList.add("open");
+  btn.setAttribute("aria-expanded", "true");
+  var items = wrap.querySelectorAll('[role="menuitem"]');
+  items[which === "last" ? items.length - 1 : 0].focus();
+}
+(function() {
+  var list = document.getElementById("team-member-list");
+  list.addEventListener("click", function(e) {
+    var btn = e.target.closest(".mc-menu > .icon-btn");
+    if (btn) {
+      if (btn.getAttribute("aria-expanded") === "true") closeMemberMenus(true); else openMemberMenu(btn, "first");
+      return;
+    }
+    var item = e.target.closest('[role="menuitem"]');
+    if (!item) return;
+    var i = +item.getAttribute("data-i");
+    closeMemberMenus(true);   // focus goes back to the more button, which dialogs return to
+    if (item.getAttribute("data-act") === "edit") editMember(i); else removeMember(i);
+  });
+  list.addEventListener("keydown", function(e) {
+    var btn = e.target.closest(".mc-menu > .icon-btn");
+    if (btn && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault(); openMemberMenu(btn, e.key === "ArrowUp" ? "last" : "first"); return;
+    }
+    var item = e.target.closest('[role="menuitem"]');
+    if (!item) return;
+    var items = [].slice.call(item.parentElement.querySelectorAll('[role="menuitem"]'));
+    var k = items.indexOf(item);
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(k + 1) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(k - 1 + items.length) % items.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMemberMenus(true); }
+    else if (e.key === "Tab") { closeMemberMenus(false); }
+  });
+  document.addEventListener("pointerdown", function(e) { if (!e.target.closest(".mc-menu")) closeMemberMenus(false); });
+})();
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, function(c) {
@@ -1069,7 +1204,6 @@ function wizardNext() {
 
 // ── Completion screen: this person's shape over the rest of the team's best scores ──
 // One-word axis labels, the same ones the home page radar uses
-var RESULT_LABELS = ["Process", "Problem", "Design", "Comms", "Building", "Quality", "Human", "Strategy"];
 function showWizardResult(index, isEdit) {
   var m = teamMembers[index], name = escapeHtml(m.name), sc = m.scores;
   var total = 0;
@@ -1184,12 +1318,19 @@ function importTeamJSON() {
 }
 
 function clearTeam() {
-  if (teamMembers.length === 0) return;
-  if (confirm("Remove all " + teamMembers.length + " perspectives?")) {
-    teamMembers = [];
-    updateTeamChart();
-    saveState();
-  }
+  if (teamMembers.length === 0) { showToast("The team is already empty"); return; }
+  var n = teamMembers.length;
+  document.getElementById("clear-desc").textContent = "This removes all " + n + (n === 1 ? " person" : " people") +
+    " from this browser. It can't be undone, so export the team first if you want to keep it.";
+  openDialog("clear-modal", document.getElementById("clear-cancel"));
+}
+function confirmClearTeam() {
+  var n = teamMembers.length;
+  teamMembers = [];
+  updateTeamChart();
+  saveState();
+  closeDialog("clear-modal");
+  showToast("Cleared " + n + (n === 1 ? " person" : " people"));
 }
 
 // ── UTILITIES ─────────────────────────────────────────────────────────────────

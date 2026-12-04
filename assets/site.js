@@ -16,11 +16,13 @@
     '.page-nav-wrapper { display: flex; gap: 32px; }' +
     '.page-nav-wrapper > :first-child { flex: 1; min-width: 0; }' +
     '.page-nav { position: sticky; top: 24px; width: 180px; flex-shrink: 0; max-height: calc(100vh - 48px); overflow-y: auto; }' +
-    '.page-nav ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }' +
+    '.page-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }' +
     '.page-nav li { margin: 0; }' +
-    '.page-nav a { display: block; padding: 6px 14px; font-family: var(--ff-body); font-size: var(--fs-pagenav); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; margin-left: -1px; transition: all 0.15s; line-height: 1.4; }' +
-    '.page-nav a:hover { color: var(--text); }' +
-    '.page-nav a.active { color: var(--emerald); border-left-color: var(--emerald); }' +
+    // M3: links are pills with a hover state layer; the current section gets the same emerald
+    // secondary-container indicator as the main nav
+    '.page-nav a { display: block; padding: 7px 14px; border-radius: var(--shape-full); font-family: var(--ff-body); font-size: var(--fs-pagenav); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-decoration: none; line-height: 1.35; transition: color 0.15s var(--ease-out), background-color 0.2s var(--ease-out); }' +
+    '.page-nav a:hover { color: var(--text); background-color: var(--state-hover); }' +
+    '.page-nav a.active { color: var(--on-secondary-container); background-color: var(--secondary-container); }' +
     '@media (max-width: 960px) { .page-nav { display: none; } .page-nav-wrapper { display: block; } }';
   document.head.appendChild(style);
 
@@ -56,7 +58,7 @@
       a2.href = '#' + h.id;
       a2.textContent = h.label;
       a2.setAttribute('data-target', h.id);
-      if (h.indent) a2.style.paddingLeft = '24px';
+      if (h.indent) a2.style.paddingLeft = '26px';
       if (h.indent) a2.style.fontSize = 'var(--fs-pagenav-sub)';
       li.appendChild(a2);
       ul.appendChild(li);
@@ -80,8 +82,10 @@
         for (var k = 0; k < links.length; k++) {
           if (links[k].getAttribute('data-target') === current) {
             links[k].classList.add('active');
+            links[k].setAttribute('aria-current', 'location');
           } else {
             links[k].classList.remove('active');
+            links[k].removeAttribute('aria-current');
           }
         }
         ticking = false;
