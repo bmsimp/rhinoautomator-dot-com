@@ -59,4 +59,8 @@ The biggest barrier to automation in a small MSP is not technical skill. It is p
 
 ## Accessibility & Inclusion
 
-No product-specific standard established. The audience includes non-technical people, so clarity of language is a requirement, and content should remain usable at mobile widths and with reduced-motion preferences.
+The site targets **WCAG 2.2 Level AA**. Widget behavior (dialogs, accordions, menus, sliders, switches) follows the WAI-ARIA Authoring Practices Guide.
+
+- `npm run audit:a11y` builds the site and runs axe-core against every page at desktop and mobile widths, plus opened states such as the assessment wizard and dialogs (`scripts/a11y-audit.mjs`). It writes `a11y-report/report.md` and exits non-zero on any violation.
+- axe finds only part of what WCAG covers. Changes to interactive UI, especially the assessment, also need a keyboard-only pass and a screen-reader pass (NVDA).
+- The audience includes non-technical people, so clarity of language is a requirement, and content should remain usable at mobile widths and with reduced-motion preferences.

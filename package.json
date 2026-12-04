@@ -8,7 +8,8 @@
     "build": "eleventy",
     "serve": "eleventy --serve",
     "clean": "node -e \"fs.rmSync('_site',{recursive:true,force:true})\"",
-    "logos": "node scripts/generate-logo.mjs"
+    "logos": "node scripts/generate-logo.mjs",
+    "audit:a11y": "eleventy && node scripts/a11y-audit.mjs"
   },
   "repository": {
     "type": "git",
@@ -25,6 +26,8 @@
   "private": "true",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.6",
-    "opentype.js": "^2.0.0"
+    "@axe-core/playwright": "^4.14.1",
+    "opentype.js": "^2.0.0",
+    "playwright": "^1.65.2"
   }
 }
