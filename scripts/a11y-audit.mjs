@@ -24,9 +24,9 @@ const VIEWPORTS = { desktop: { width: 1280, height: 900 }, mobile: { width: 390,
 
 // Extra scans of interactive states. Each runs after the page loads, at desktop width.
 const STATES = [
-  { page: '/assessment/', name: 'wizard open', run: p => p.click('text=+ Add Assessment') },
+  { page: '/assessment/', name: 'wizard open', run: p => p.click('#add-assessment-btn') },
   { page: '/assessment/', name: 'wizard on an archetype step', run: async p => {
-      await p.click('text=+ Add Assessment');
+      await p.click('#add-assessment-btn');
       await p.fill('#wizard-name', 'Audit Person');
       await p.click('#wizard-next');
     } },
