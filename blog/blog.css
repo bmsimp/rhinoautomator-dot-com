@@ -40,7 +40,8 @@
   padding-right: 4px; cursor: pointer;
 }
 .blog-sidebar .parent-link .chevron {
-  font-size: 0.625rem; color: var(--muted); transition: transform 0.2s;
+  width: 14px; height: 14px; flex-shrink: 0; color: var(--muted);
+  transition: transform var(--spring-fast-dur) var(--spring-fast);
 }
 .blog-sidebar .parent-link.expanded .chevron { transform: rotate(90deg); }
 
@@ -71,7 +72,7 @@
     font-family: var(--ff-body); font-size: var(--fs-nav-link); font-weight: 600;
     letter-spacing: 0.09em; text-transform: uppercase;
   }
-  .blog-nav-toggle .chevron { font-size: 0.625rem; color: var(--muted); transition: transform 0.2s; }
+  .blog-nav-toggle .chevron { width: 16px; height: 16px; color: var(--muted); transition: transform var(--spring-fast-dur) var(--spring-fast); }
   .blog-sidebar.open .blog-nav-toggle .chevron { transform: rotate(180deg); }
   .blog-sidebar .sidebar-inner { display: none; padding: 8px 0 12px; }
   .blog-sidebar.open .sidebar-inner { display: block; }

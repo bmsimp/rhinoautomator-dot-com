@@ -30,6 +30,14 @@ const STATES = [
       await p.fill('#wizard-name', 'Audit Person');
       await p.click('#wizard-next');
     } },
+  { page: '/assessment/', name: 'completion screen (second person)', run: async p => {
+      for (const name of ['Audit One', 'Audit Two']) {
+        await p.click('#add-assessment-btn');
+        await p.fill('#wizard-name', name);
+        for (let i = 0; i < 9; i++) await p.click('#wizard-next');
+        if (name === 'Audit One') await p.click('text=See the team');
+      }
+    } },
   { page: '/assessment/', name: 'report dialog open', run: p => p.click('text=Generate Report') },
   { page: '/assessment/', name: 'how-to dialog open', run: p => p.click('[aria-label="How to use this tool"]') },
   { page: '/framework/', name: 'first archetype expanded', run: p => p.click('#arch-1 .arch-card-trigger') },

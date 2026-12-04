@@ -1,7 +1,7 @@
 <nav class="blog-sidebar" aria-label="Blog" data-active="{{ blogActive }}">
   <!-- Narrow screens only: the tree collapses behind this toggle above the post -->
   <button type="button" class="blog-nav-toggle" aria-expanded="false" aria-controls="blog-nav-tree" onclick="toggleBlogNav(this)">
-    Blog contents <span class="chevron" aria-hidden="true">&#9660;</span>
+    Blog contents <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
   </button>
   <div class="sidebar-inner" id="blog-nav-tree">
 
@@ -11,7 +11,7 @@
     <ul>
       <li>
         <a href="/blog/integrations/cw-home/" class="parent-link" data-blog-nav="int-cw-home" data-children="int-cw-home-sub" onclick="toggleBlogSection(event, 'int-cw-home-sub')">
-          ConnectWise Home <span class="chevron" aria-hidden="true">&#9654;</span>
+          ConnectWise Home <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <ul class="sub-items" id="int-cw-home-sub">
           <li><a href="/blog/integrations/cw-home/authentication.html" data-blog-nav="cwh-auth">Authentication</a></li>
@@ -24,14 +24,14 @@
     <ul>
       <li>
         <a href="/blog/automations/teams-bot/" class="parent-link" data-blog-nav="auto-teams" data-children="auto-teams-sub" onclick="toggleBlogSection(event, 'auto-teams-sub')">
-          Teams Notifications Azure Bot <span class="chevron" aria-hidden="true">&#9654;</span>
+          Teams Notifications Azure Bot <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <ul class="sub-items" id="auto-teams-sub">
           <li><a href="/blog/automations/teams-bot/acknowledgement.html" data-blog-nav="auto-teams-ack">Acknowledgement</a></li>
           <li><a href="/blog/automations/teams-bot/considerations.html" data-blog-nav="auto-teams-consider">Considerations</a></li>
           <li>
             <a href="/blog/automations/teams-bot/getting-started/" class="parent-link" data-blog-nav="auto-teams-basics" data-children="auto-teams-basics-sub" onclick="toggleBlogSection(event, 'auto-teams-basics-sub')">
-              The Basics / Getting Started <span class="chevron" aria-hidden="true">&#9654;</span>
+              The Basics / Getting Started <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
             </a>
             <ul class="sub-items" id="auto-teams-basics-sub">
               <li><a href="/blog/automations/teams-bot/getting-started/response-handler.html" data-blog-nav="auto-teams-response">Response Handler Workflow</a></li>
@@ -40,7 +40,7 @@
           </li>
           <li>
             <a href="/blog/automations/teams-bot/two-stage-message/" class="parent-link" data-blog-nav="auto-teams-2stage" data-children="auto-teams-2stage-sub" onclick="toggleBlogSection(event, 'auto-teams-2stage-sub')">
-              Two Stage Message Process <span class="chevron" aria-hidden="true">&#9654;</span>
+              Two Stage Message Process <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
             </a>
             <ul class="sub-items" id="auto-teams-2stage-sub">
               <li><a href="/blog/automations/teams-bot/two-stage-message/initial-message.html" data-blog-nav="auto-teams-initial">Formatting the Initial Message</a></li>
@@ -50,7 +50,7 @@
           </li>
           <li>
             <a href="/blog/automations/teams-bot/action-buttons/" class="parent-link" data-blog-nav="auto-teams-buttons" data-children="auto-teams-buttons-sub" onclick="toggleBlogSection(event, 'auto-teams-buttons-sub')">
-              Formatting Action Buttons <span class="chevron" aria-hidden="true">&#9654;</span>
+              Formatting Action Buttons <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
             </a>
             <ul class="sub-items" id="auto-teams-buttons-sub">
               <li><a href="/blog/automations/teams-bot/action-buttons/approve-deny.html" data-blog-nav="auto-teams-approve">Approve/Deny</a></li>
@@ -60,7 +60,7 @@
           <li><a href="/blog/automations/teams-bot/working-with-responses.html" data-blog-nav="auto-teams-responses">Working with the Responses</a></li>
           <li>
             <a href="/blog/automations/teams-bot/incident-notifications/" class="parent-link" data-blog-nav="auto-teams-incidents" data-children="auto-teams-incidents-sub" onclick="toggleBlogSection(event, 'auto-teams-incidents-sub')">
-              Incident/Maintenance Notifications <span class="chevron" aria-hidden="true">&#9654;</span>
+              Incident/Maintenance Notifications <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
             </a>
             <ul class="sub-items" id="auto-teams-incidents-sub">
               <li><a href="/blog/automations/teams-bot/incident-notifications/database.html" data-blog-nav="auto-teams-db">Admitting Defeat on the Database</a></li>
@@ -72,7 +72,7 @@
       </li>
       <li>
         <a href="/blog/automations/github-notifications/" class="parent-link" data-blog-nav="auto-github" data-children="auto-github-sub" onclick="toggleBlogSection(event, 'auto-github-sub')">
-          GitHub/GitBook Update Notifications <span class="chevron" aria-hidden="true">&#9654;</span>
+          GitHub/GitBook Update Notifications <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
         </a>
         <ul class="sub-items" id="auto-github-sub">
           <li><a href="/blog/automations/github-notifications/prerequisites.html" data-blog-nav="auto-github-prereqs">Prerequisites</a></li>
