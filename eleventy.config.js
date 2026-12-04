@@ -31,6 +31,13 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.ignores.add('scripts/**');
 
+  // Code blocks scroll sideways on narrow screens, so keyboard users need to be able to
+  // focus them to scroll (WCAG 2.1.1). Adds tabindex="0" to every <pre> that lacks one.
+  eleventyConfig.addTransform('focusable-pre', function (content) {
+    if (!(this.page.outputPath || '').endsWith('.html')) return content;
+    return content.replace(/<pre(?![^>]*\btabindex=)(?=[\s>])/g, '<pre tabindex="0"');
+  });
+
   return {
     templateFormats: ['html', 'njk'],
     htmlTemplateEngine: false,

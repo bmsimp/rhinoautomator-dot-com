@@ -34,6 +34,8 @@ const STATES = [
   { page: '/assessment/', name: 'how-to dialog open', run: p => p.click('[aria-label="How to use this tool"]') },
   { page: '/framework/', name: 'first archetype expanded', run: p => p.click('#arch-1 .arch-card-trigger') },
   { page: '/', name: 'mobile menu open', viewport: 'mobile', run: p => p.click('.nav-toggle') },
+  { page: '/blog/automations/teams-bot/two-stage-message/initial-message.html', name: 'mobile blog contents open',
+    viewport: 'mobile', run: p => p.click('.blog-nav-toggle') },
 ];
 
 const MIME = {
