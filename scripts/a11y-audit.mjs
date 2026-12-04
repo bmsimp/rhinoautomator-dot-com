@@ -9,7 +9,8 @@
 // such as closed dialogs and collapsed accordions.
 //
 // axe catches roughly a third of WCAG issues. A keyboard-only pass and a
-// screen-reader pass (NVDA) are still needed for a full audit.
+// screen-reader pass are still needed for a full audit. Each scan also checks
+// for sideways scrolling (WCAG 1.4.10 Reflow), which axe does not test.
 
 import { createServer } from 'node:http';
 import { readFile, readdir, mkdir, writeFile, stat } from 'node:fs/promises';
@@ -36,6 +37,15 @@ const STATES = [
         await p.fill('#wizard-name', name);
         for (let i = 0; i < 9; i++) await p.click('#wizard-next');
         if (name === 'Audit One') await p.click('text=See the team');
+      }
+    } },
+  { page: '/assessment/', name: 'two people on a phone', viewport: 'mobile', run: async p => {
+      for (const name of ['Audit One', 'Audit Two']) {
+        await p.click('#add-assessment-btn');
+        await p.fill('#wizard-name', name);
+        for (let i = 0; i < 9; i++) await p.click('#wizard-next');
+        await p.click('text=See the team');
+        await p.waitForTimeout(300);
       }
     } },
   { page: '/assessment/', name: 'report dialog open', run: p => p.click('text=Generate Report') },
@@ -81,17 +91,24 @@ function serve() {
 async function scan(browser, base, url, viewport, state) {
   const context = await browser.newContext({ viewport: VIEWPORTS[viewport] });
   const page = await context.newPage();
-  // Block third-party requests (fonts, embeds) so results are about our markup and stay fast
-  await page.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
+  // Block third-party requests (embeds, analytics) so results are about our markup and stay fast.
+  // Google Fonts are allowed: fallback fonts are wider and would fake reflow failures.
+  const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+  await page.route('**/*', r => { const u = r.request().url(); return u.startsWith(base) || FONTS.test(u) ? r.continue() : r.abort(); });
   try {
     await page.goto(base + url, { waitUntil: 'load' });
     if (state) { await state.run(page); await page.waitForTimeout(400); }
     const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-    return violations.map(v => ({
+    // axe has no reflow rule: flag sideways scrolling ourselves (WCAG 1.4.10)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const reflow = overflow > 1 ? [{ page: url, viewport, state: state?.name || null, id: 'reflow', impact: 'serious',
+      help: `Page scrolls sideways by ${overflow}px`, helpUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/reflow.html',
+      wcag: ['1.4.10'], nodes: [{ target: 'html', summary: `scrollWidth exceeds viewport by ${overflow}px` }] }] : [];
+    return reflow.concat(violations.map(v => ({
       page: url, viewport, state: state?.name || null, id: v.id, impact: v.impact,
       help: v.help, helpUrl: v.helpUrl, wcag: v.tags.filter(t => /^wcag\d{3,}$/.test(t)),
       nodes: v.nodes.map(n => ({ target: n.target.join(' '), summary: n.failureSummary })),
-    }));
+    })));
   } catch (err) {
     return [{ page: url, viewport, state: state?.name || null, id: 'audit-error', impact: 'critical',
       help: `Scan failed: ${err.message.split('\n')[0]}`, helpUrl: '', wcag: [], nodes: [] }];

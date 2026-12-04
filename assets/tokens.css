@@ -412,6 +412,10 @@ a.card:hover, .card.arch-card:hover { border-color: var(--cobalt); }
   font-size: var(--fs-body); color: var(--muted); line-height: 1.65; margin: 0 0 14px 20px;
 }
 .blog-main li { margin-bottom: 6px; }
+/* Wide data tables scroll inside this wrapper instead of pushing the page sideways (WCAG 1.4.10
+   exempts data tables). Give it tabindex="0", role="region" and a label so keyboard users can scroll it. */
+.table-scroll { overflow-x: auto; margin: 14px 0 24px; border-radius: var(--shape-xs); }
+.table-scroll > table { margin: 0; min-width: 480px; }
 .content table, .blog-main table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); margin: 14px 0 24px; }
 .content th, .blog-main th {
   background: rgba(59,130,246,0.08); color: var(--cobalt); padding: 8px 12px; text-align: left;
