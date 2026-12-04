@@ -535,7 +535,12 @@ function drawRadar(canvasId, datasets) {
   var dpr  = window.devicePixelRatio || 1;
   var wrap = canvas.parentElement;
   var W    = Math.min(wrap.clientWidth > 10 ? wrap.clientWidth : 500, 500);
-  var H    = Math.round(W * 0.88);
+  // Chart area, plus a legend strip underneath when more than one person is plotted
+  var LEG_COL = 96, LEG_ROW = 18;
+  var legPerRow = Math.max(1, Math.floor((W - 16) / LEG_COL));
+  var legRows = datasets.length > 1 ? Math.ceil(datasets.length / legPerRow) : 0;
+  var CH   = Math.round(W * 0.88);
+  var H    = CH + (legRows ? legRows * LEG_ROW + 10 : 0);
 
   canvas.width  = Math.round(W * dpr);
   canvas.height = Math.round(H * dpr);
@@ -547,10 +552,10 @@ function drawRadar(canvasId, datasets) {
 
   var N    = 8;
   var cx   = W / 2;
-  var cy   = H / 2;
-  var maxR = Math.min(W, H) * 0.30;
+  var cy   = CH / 2;
+  var maxR = Math.min(W, CH) * 0.30;
   var labR = maxR * 1.38;
-  var FONT = Math.max(9, Math.round(Math.min(W, H) * 0.031));
+  var FONT = Math.max(9, Math.round(Math.min(W, CH) * 0.031));
   var PI2  = Math.PI * 2;
 
   ctx.clearRect(0, 0, W, H);
@@ -638,15 +643,17 @@ function drawRadar(canvasId, datasets) {
 
   // Legend (multi-dataset only)
   if (datasets.length > 1) {
-    var lFontSize = 10;
+    var lFontSize = 12;
     ctx.font = lFontSize + "px Barlow Condensed,sans-serif";
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
-    var lColW = 90;
-    var lStartX = cx - (datasets.length * lColW) / 2;
-    var lY = S - 14;
+    // Was "var lY = S - 14": S was never defined, so adding a second person threw and
+    // left the wizard open. Legend now wraps into rows below the chart area.
     for (di = 0; di < datasets.length; di++) {
-      var lx = lStartX + di * lColW;
+      var row = Math.floor(di / legPerRow), col = di % legPerRow;
+      var inRow = Math.min(legPerRow, datasets.length - row * legPerRow);
+      var lx = cx - (inRow * LEG_COL) / 2 + col * LEG_COL;
+      var lY = CH + 4 + row * LEG_ROW + LEG_ROW / 2;
       ctx.fillStyle = datasets[di].stroke || "#5b7af5";
       ctx.fillRect(lx, lY - 5, 10, 10);
       ctx.fillStyle = TEXT;
