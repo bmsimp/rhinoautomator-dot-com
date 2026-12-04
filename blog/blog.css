@@ -11,7 +11,7 @@
 .blog-sidebar .sidebar-inner { padding: 0 20px; }
 
 .blog-sidebar .blog-home-link {
-  display: block; padding: 0 0 12px 0; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 6px; padding: 0 0 12px 0; margin-bottom: 16px;
   font-family: var(--ff-body); font-size: var(--fs-body); font-weight: 600;
   color: var(--cobalt); text-decoration: none; border-left: none;
   border-bottom: 1px solid var(--border);
@@ -131,8 +131,17 @@ pre code { background: none; padding: 0; color: var(--text); }
 }
 
 /* ── Category Cards (index page) ── */
-.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 24px; }
-.cat-card { /* extends .card */ }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 24px; }
+/* extends .card: column so the call to action sits on the card's bottom edge; M3 state layer on hover/press */
+.cat-card { display: flex; flex-direction: column; text-decoration: none;
+  background-image: linear-gradient(var(--cat-state, transparent), var(--cat-state, transparent));
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out); }
+.cat-card:hover { --cat-state: var(--state-hover); }
+.cat-card:active { --cat-state: var(--state-press); }
+.cat-cta { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--ff-body); font-weight: 700; font-size: var(--fs-meta); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); }
+.cat-card:hover .cat-cta { color: var(--emerald); }
+.cat-card:hover .cat-cta > .ico-inline { transform: translateX(3px); }
 .cat-card h2, .cat-card h3 {
   font-family: var(--ff-display); font-size: var(--fs-h3-content); letter-spacing: 0.04em;
   color: var(--text); margin: 0 0 8px; padding-bottom: 0; border-bottom: none;
