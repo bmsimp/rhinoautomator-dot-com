@@ -24,16 +24,16 @@ pageCss: |2
       .arch-title { display: block; font-family: var(--ff-display); font-size: 1.625rem; letter-spacing: 0.04em; color: var(--text); }
       .arch-card-desc { display: block; font-family: var(--ff-text); font-size: var(--fs-body); color: var(--muted); line-height: 1.5; margin-top: 2px; }
       .arch-chevron {
-        font-size: 1.25rem; color: var(--muted); transition: transform 0.25s; flex-shrink: 0;
+        font-size: 1.25rem; color: var(--muted); transition: transform var(--spring-fast-dur) var(--spring-fast), color 0.15s var(--ease-out); flex-shrink: 0;
       }
       .arch-card.open .arch-chevron { transform: rotate(180deg); }
       .arch-card.open .arch-chevron { color: var(--cobalt); }
       /* visibility keeps collapsed links out of the tab order and the accessibility tree */
       .arch-body {
         max-height: 0; overflow: hidden; visibility: hidden;
-        transition: max-height 0.35s ease, visibility 0s 0.35s;
+        transition: max-height 0.35s var(--ease-out), visibility 0s 0.35s;
       }
-      .arch-card.open .arch-body { visibility: visible; transition: max-height 0.35s ease, visibility 0s; }
+      .arch-card.open .arch-body { visibility: visible; transition: max-height 0.35s var(--ease-out), visibility 0s; }
       .arch-body-inner { padding: 0 22px 22px; }
       .arch-intro { font-size: var(--fs-body); color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
       .sub-list { display: flex; flex-direction: column; gap: 10px; }
