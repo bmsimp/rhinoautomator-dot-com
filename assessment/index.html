@@ -9,7 +9,6 @@ pageCss: |2
         --accent-light: rgba(59,130,246,0.12);
         --accent2: #34D399;
         --score-0: #243044;
-        --track: #5B6B85;  /* unfilled slider track: 3.2:1 on --surface (WCAG 1.4.11) */
         --radius: 10px;
         --shadow: 0 2px 12px rgba(0,0,0,0.4);
       }
@@ -48,29 +47,39 @@ pageCss: |2
       /* ── Archetype ── */
       .archetype-name { font-family: var(--ff-display); font-weight: 400; font-size: var(--fs-assess-name); flex: 1; letter-spacing: 0.04em; }
       .archetype-desc { font-family: var(--ff-text); font-size: var(--fs-assess-desc); color: var(--muted); margin-top: 2px; }
-      .archetype-score-badge {
-        min-width: 36px; height: 36px; border-radius: var(--shape-md); background: var(--accent); color: #fff;
-        display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--fs-assess-badge); flex-shrink: 0;
+      /* ── Slider (M3 Expressive): thick track with stop ticks, a bar handle with a gap
+         either side, and a value bubble. The native range input sits on top, transparent
+         except for its handle, so keyboard, touch and screen readers get the real control. ── */
+      .m3-slider { position: relative; flex: 1; height: 44px; margin-top: 44px; --pct: 0; }
+      .m3-track {
+        position: absolute; left: 0; right: 0; top: 50%; height: 16px; margin-top: -8px; border-radius: 8px;
+        background: linear-gradient(to right, var(--accent) calc(2px + (100% - 4px) * var(--pct)), var(--primary-container) 0);
       }
-      /* ── Slider Area ── */
-      .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
-      .slider-row input[type=range] {
-        flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px;
-        background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct,0%), var(--track) var(--pct,0%), var(--track) 100%);
-        cursor: pointer;
+      .m3-ticks { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; }
+      .m3-ticks i { width: 4px; height: 4px; border-radius: 50%; background: var(--on-primary-container); }
+      .m3-ticks i.on { background: rgba(255,255,255,0.75); }
+      .m3-slider input[type=range] {
+        position: absolute; inset: 0; width: 100%; height: 44px; margin: 0;
+        -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
       }
-      /* Focus ring comes from the global :focus-visible rule in tokens.css */
-      .slider-row input[type=range]::-webkit-slider-thumb {
-        -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
-        background: var(--accent); border: 2px solid var(--text); cursor: pointer;
+      .m3-slider input[type=range]::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+      .m3-slider input[type=range]::-moz-range-track { height: 44px; background: transparent; }
+      .m3-slider input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none; width: 4px; height: 44px; border-radius: 2px; border: 0;
+        background: var(--accent); box-shadow: 0 0 0 6px var(--surface);
       }
-      .slider-row input[type=range]::-moz-range-thumb {
-        width: 20px; height: 20px; border-radius: 50%;
-        background: var(--accent); border: 2px solid var(--text); cursor: pointer;
+      .m3-slider input[type=range]::-moz-range-thumb {
+        width: 4px; height: 44px; border-radius: 2px; border: 0;
+        background: var(--accent); box-shadow: 0 0 0 6px var(--surface);
       }
-      .slider-row input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: transparent; }
-      .slider-labels { display: flex; justify-content: space-between; font-family: var(--ff-mono); font-size: var(--fs-assess-mono-xs); color: var(--muted); margin-bottom: 10px; letter-spacing: 0.04em; }
-      .band-hint { font-family: var(--ff-mono); font-size: var(--fs-assess-hint); color: var(--muted); margin-top: 4px; font-style: normal; letter-spacing: 0.02em; }
+      .m3-bubble {
+        position: absolute; bottom: calc(100% + 2px); left: calc(2px + (100% - 4px) * var(--pct)); transform: translateX(-50%);
+        min-width: 36px; height: 32px; padding: 0 10px; border-radius: var(--shape-full);
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--ff-mono); font-weight: 500; font-size: 1rem; pointer-events: none;
+      }
+      .slider-labels { display: flex; justify-content: space-between; font-family: var(--ff-mono); font-size: var(--fs-assess-mono-xs); color: var(--muted); margin: 8px 0 10px; letter-spacing: 0.04em; }
+      .band-hint { font-family: var(--ff-mono); font-size: var(--fs-assess-hint); color: var(--text); margin: 4px 0 6px; font-style: normal; letter-spacing: 0.02em; }
 
       /* ── Sub-archetypes ── */
       .sub-list { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
@@ -123,14 +132,28 @@ pageCss: |2
       .has-tip.tip-end:not(.tip-dismissed):is(:hover, :focus-within)::after { left: auto; right: 0; transform: none; }
       .member-card.disabled { opacity: 0.45; }
       .member-toggle-tip { display: flex; flex-shrink: 0; }  /* the label was a flex item before it was wrapped */
-      .member-toggle { display: block; position: relative; width: 36px; height: 20px; flex-shrink: 0; cursor: pointer; margin: 0 4px; }
+      /* Switch (M3): outlined track with a small thumb when off; filled track with a larger,
+         checked thumb when on; the thumb grows while pressed. All on the fast spring. */
+      .member-toggle { display: block; position: relative; width: 52px; height: 32px; flex-shrink: 0; cursor: pointer; margin: 0 2px; }
       /* Input covers the whole track so the hit area is the visible switch */
       .member-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
       .member-toggle input:focus-visible + .toggle-track { outline: 2px solid var(--emerald); outline-offset: 3px; }
-      .member-toggle .toggle-track { position: absolute; inset: 0; background: var(--border); border-radius: 10px; cursor: pointer; transition: background 0.2s; }
-      .member-toggle .toggle-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: var(--text); border-radius: 50%; transition: transform 0.2s; }
-      .member-toggle input:checked + .toggle-track { background: var(--accent); }
-      .member-toggle input:checked + .toggle-track::after { transform: translateX(16px); }
+      .member-toggle .toggle-track {
+        position: absolute; inset: 0; border-radius: var(--shape-full); background: var(--surface-alt); border: 2px solid var(--outline);
+        transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+      }
+      .member-toggle .toggle-track::after {
+        content: ""; position: absolute; top: 50%; left: 12px; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+        border-radius: 50%; background: var(--muted) center / 16px no-repeat;
+        transition: transform var(--spring-fast-dur) var(--spring-fast), width var(--spring-fast-dur) var(--spring-fast),
+                    height var(--spring-fast-dur) var(--spring-fast), margin var(--spring-fast-dur) var(--spring-fast), background-color 0.15s var(--ease-out);
+      }
+      .member-toggle input:checked + .toggle-track { background: var(--primary); border-color: var(--primary); }
+      .member-toggle input:checked + .toggle-track::after {
+        transform: translateX(20px); width: 24px; height: 24px; margin: -12px 0 0 -12px; background-color: var(--on-primary);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%232563EB' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .member-toggle input:active + .toggle-track::after { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
       .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
       .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
 
@@ -199,15 +222,46 @@ pageCss: |2
       .wizard-modal .modal-body { overflow-y: auto; flex: 1; }
       .wizard-step { display: none; }
       .wizard-step.active { display: block; }
-      .wizard-progress { display: flex; gap: 4px; padding: 0 22px 12px; }
-      .wizard-progress-dot {
-        flex: 1; height: 4px; border-radius: 2px; background: var(--score-0); transition: background 0.2s;
+      /* Wavy progress (M3 Expressive): the done part is a wave, the rest a flat track
+         with a stop dot at the end. Decorative; the step label says where you are. */
+      .wizard-progress { display: flex; align-items: center; gap: 6px; padding: 0 22px 14px; height: 26px; --p: 0; }
+      .wp-active {
+        height: 12px; width: calc(var(--p) * (100% - 6px)); flex-shrink: 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 6 Q6 1 12 6 T24 6' fill='none' stroke='%233B82F6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 24px 12px;
+        transition: width var(--spring-gentle-dur) var(--spring-gentle);
       }
-      .wizard-progress-dot.done { background: var(--emerald); }
-      .wizard-progress-dot.current { background: var(--accent); }
+      .wp-track { position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--primary-container); }
+      .wp-track::after { content: ""; position: absolute; right: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+      /* Completion screen */
+      .wizard-modal.result-mode .wizard-progress, .wizard-modal.result-mode .modal-footer { display: none; }
+      .wiz-result { text-align: center; padding: 4px 0 6px; }
+      .wiz-result h4 { font-family: var(--ff-display); font-weight: 400; font-size: 2.25rem; letter-spacing: 0.04em; line-height: 1; color: var(--text); }
+      .wiz-result h4:focus { outline: none; }
+      .wiz-result .wr-profile { font-family: var(--ff-mono); font-size: var(--fs-assess-desc); color: var(--on-primary-container); margin-top: 8px; letter-spacing: 0.04em; }
+      .wiz-result svg.wr-radar { width: 100%; max-width: 320px; height: auto; display: block; margin: 8px auto 0; }
+      .wr-radar .grid { fill: none; stroke: var(--border); }
+      .wr-radar .lbl { font-family: var(--ff-body); font-size: 13px; fill: var(--muted); letter-spacing: 0.04em; }
+      .wr-radar .lbl.lead { fill: var(--emerald); font-weight: 700; }
+      .wr-radar .team { fill: rgba(209,220,232,0.08); stroke: var(--silver); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      .wr-radar .me { fill: rgba(59,130,246,0.30); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; transform-origin: 160px 150px; }
+      @media (prefers-reduced-motion: no-preference) {
+        .wr-radar .me { animation: wr-grow var(--spring-gentle-dur) var(--spring-gentle) 0.1s both; }
+      }
+      @keyframes wr-grow { from { transform: scale(0); } to { transform: scale(1); } }
+      .wr-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; font-family: var(--ff-mono); font-size: var(--fs-assess-mono-xs); color: var(--muted); }
+      .wr-legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 8px; vertical-align: middle; background: var(--accent); }
+      .wr-legend span.t::before { background: repeating-linear-gradient(to right, var(--silver) 0 4px, transparent 4px 7px); }
+      .wr-insight { font-family: var(--ff-text); font-size: var(--fs-assess-body); color: var(--muted); line-height: 1.6; max-width: 46ch; margin: 14px auto 0; text-wrap: pretty; }
+      .wr-insight strong { color: var(--text); }
+      .wr-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
       .wizard-step-label { font-family: var(--ff-mono); font-size: var(--fs-assess-hint); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
       .wizard-footer { display: flex; justify-content: space-between; align-items: center; }
       .wizard-footer-right { display: flex; gap: 10px; }
+      @media (max-width: 520px) {
+        .modal-footer { padding-left: 16px; padding-right: 16px; }
+        .modal-footer .btn { padding: 10px 16px; letter-spacing: 0.06em; }
+        .wizard-footer-right { gap: 6px; }
+      }
       .opt-group { margin-bottom: 18px; }
       .opt-group:last-child { margin-bottom: 0; }
       .opt-group-label { font-family: var(--ff-mono); font-weight: 500; font-size: var(--fs-assess-hint); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; }
@@ -898,16 +952,15 @@ function buildWizardBody() {
     html += '<div class="archetype-name" id="wiz-name-' + i + '">' + arch.name + '</div>';
     html += '<div class="archetype-desc" id="wiz-desc-' + i + '">' + arch.description + '</div>';
     html += '</div>';
-    html += '<div class="slider-row">';
-    html += '<span style="font-size:0.78rem;color:var(--muted)" aria-hidden="true">0</span>';
-    html += '<input type="range" min="0" max="10" value="0" id="wiz-slider-' + i + '" aria-labelledby="wiz-name-' + i + '" aria-describedby="wiz-desc-' + i + '" aria-valuetext="' + bandText(0) + '" oninput="onWizSlider(' + i + ',this.value)" style="--pct:0%" />';
-    html += '<span style="font-size:0.78rem;color:var(--muted)" aria-hidden="true">10</span>';
+    var ticks = "";
+    for (var t = 0; t <= 10; t++) ticks += "<i></i>";
+    html += '<div class="m3-slider" id="wiz-m3-' + i + '">';
+    html += '<div class="m3-track" aria-hidden="true"><span class="m3-ticks">' + ticks + '</span></div>';
+    html += '<input type="range" min="0" max="10" value="0" id="wiz-slider-' + i + '" aria-labelledby="wiz-name-' + i + '" aria-describedby="wiz-desc-' + i + '" aria-valuetext="' + bandText(0) + '" oninput="onWizSlider(' + i + ',this.value)" />';
+    html += '<span class="m3-bubble" id="wiz-badge-' + i + '" aria-hidden="true" style="background:' + scoreColor(0) + ';color:' + scoreInk(0) + '">0</span>';
     html += '</div>';
-    html += '<div class="slider-labels" aria-hidden="true"><span>Not a strength</span><span>Clear strength</span></div>';
+    html += '<div class="slider-labels" aria-hidden="true"><span>0 &middot; Not a strength</span><span>Clear strength &middot; 10</span></div>';
     html += '<div class="band-hint" id="wiz-hint-' + i + '" aria-hidden="true">' + BAND_HINTS[0] + '</div>';
-    html += '<div style="display:flex;align-items:center;justify-content:center;margin:10px 0 6px" aria-hidden="true">';
-    html += '<div class="archetype-score-badge" id="wiz-badge-' + i + '" style="width:48px;height:48px;font-size:1.3rem;background:' + scoreColor(0) + ';color:' + scoreInk(0) + '">0</div>';
-    html += '</div>';
     html += '<div class="sub-list" style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px">';
     html += '<div class="sub-list-title">Sub-Archetypes — is this person…?</div>';
     html += subsHtml;
@@ -915,15 +968,13 @@ function buildWizardBody() {
     html += '</div>';
   }
 
+  // Completion screen, filled in by showWizardResult()
+  html += '<div class="wizard-step" id="wiz-step-result"></div>';
+
   body.innerHTML = html;
 
-  // Build progress dots
   var prog = document.getElementById("wizard-progress");
-  var dots = "";
-  for (var d = 0; d < WIZARD_STEPS; d++) {
-    dots += '<div class="wizard-progress-dot" id="wiz-dot-' + d + '"></div>';
-  }
-  prog.innerHTML = dots;
+  prog.innerHTML = '<div class="wp-active"></div><div class="wp-track"></div>';
   prog.setAttribute("aria-hidden", "true");
 }
 
@@ -935,7 +986,9 @@ function onWizSlider(i, val) {
   badge.style.background = scoreColor(val);
   badge.style.color = scoreInk(val);
   var slider = document.getElementById("wiz-slider-" + i);
-  slider.style.setProperty("--pct", (val * 10) + "%");
+  document.getElementById("wiz-m3-" + i).style.setProperty("--pct", val / 10);
+  var ticks = document.querySelectorAll("#wiz-m3-" + i + " .m3-ticks i");
+  for (var t = 0; t < ticks.length; t++) ticks[t].className = t <= val ? "on" : "";
   slider.setAttribute("aria-valuetext", bandText(val));
   document.getElementById("wiz-hint-" + i).textContent = BAND_HINTS[bandIndex(val)];
 }
@@ -947,11 +1000,11 @@ function renderWizardStep() {
     step.className = (i === wizardStep) ? "wizard-step active" : "wizard-step";
   }
 
-  // Update progress dots
-  for (var d = 0; d < WIZARD_STEPS; d++) {
-    var dot = document.getElementById("wiz-dot-" + d);
-    dot.className = "wizard-progress-dot" + (d < wizardStep ? " done" : d === wizardStep ? " current" : "");
-  }
+  document.getElementById("wiz-step-result").className = "wizard-step";
+  document.querySelector("#wizard-modal .wizard-modal").classList.remove("result-mode");
+
+  // Progress: how far through the 9 steps, counting the current one
+  document.getElementById("wizard-progress").style.setProperty("--p", (wizardStep + 1) / WIZARD_STEPS);
 
   // Update buttons
   var backBtn = document.getElementById("wizard-back");
@@ -992,21 +1045,110 @@ function wizardNext() {
   if (wizardStep === WIZARD_STEPS - 1) {
     // Final step — add or update
     var name = document.getElementById("wizard-name").value.trim() || ("Evaluator " + (teamMembers.length + 1));
-    if (wizardEditIndex >= 0) {
+    var isEdit = wizardEditIndex >= 0, index;
+    if (isEdit) {
       var prevEnabled = teamMembers[wizardEditIndex].enabled !== false;
       teamMembers[wizardEditIndex] = {name: name, scores: wizardScores.slice(), enabled: prevEnabled};
-      showToast("Updated: " + name);
+      index = wizardEditIndex;
     } else {
       teamMembers.push({name: name, scores: wizardScores.slice(), enabled: true});
-      showToast("Added: " + name);
+      index = teamMembers.length - 1;
     }
     updateTeamChart();
     saveState();
-    closeWizard();
+    showWizardResult(index, isEdit);
     return;
   }
   wizardStep++;
   renderWizardStep();
+}
+
+// ── Completion screen: this person's shape over the rest of the team's best scores ──
+// One-word axis labels, the same ones the home page radar uses
+var RESULT_LABELS = ["Process", "Problem", "Design", "Comms", "Building", "Quality", "Human", "Strategy"];
+function showWizardResult(index, isEdit) {
+  var m = teamMembers[index], name = escapeHtml(m.name), sc = m.scores;
+  var total = 0;
+  for (var k = 0; k < sc.length; k++) total += sc[k];
+  var prof = PROFILES[PROFILES.length - 1];
+  for (var pi = 0; pi < PROFILES.length; pi++) { if (total <= PROFILES[pi].max) { prof = PROFILES[pi]; break; } }
+
+  // The rest of the team (switched-on members only): best score per archetype, and averages
+  var others = [];
+  for (var o = 0; o < teamMembers.length; o++) if (o !== index && teamMembers[o].enabled !== false) others.push(teamMembers[o]);
+  var best = [], avgBefore = [];
+  for (var a = 0; a < 8; a++) {
+    var mx = 0, sum = 0;
+    for (var q = 0; q < others.length; q++) { mx = Math.max(mx, others[q].scores[a]); sum += others[q].scores[a]; }
+    best.push(mx); avgBefore.push(others.length ? sum / others.length : 0);
+  }
+  // Where this person is the team's strongest (and actually strong)
+  var leads = [];
+  if (others.length) for (a = 0; a < 8; a++) if (sc[a] >= 5 && sc[a] > best[a]) leads.push(a);
+  leads.sort(function(x, y) { return (sc[y] - best[y]) - (sc[x] - best[x]); });
+  var gap = 0;
+  for (a = 1; a < 8; a++) if (avgBefore[a] < avgBefore[gap]) gap = a;
+
+  var insight;
+  if (!others.length) {
+    insight = "First on the roster. Add your teammates to see where the team's gaps are.";
+  } else if (leads.length) {
+    var named = leads.slice(0, 2).map(function(x) { return "<strong>" + ARCHETYPES[x].name + "</strong>"; });
+    var list = leads.length > 2 ? named.join(", ") + " and " + (leads.length - 2) + " more"
+             : named.join(" and ");
+    insight = name + " is now the team's strongest in " + list + ".";
+    if (leads.indexOf(gap) !== -1 && sc[gap] >= 7) insight += " That covers the team's biggest gap.";
+  } else {
+    insight = name + " overlaps with strengths the team already has. The biggest gap is still <strong>" + ARCHETYPES[gap].name + "</strong>.";
+  }
+
+  // Radar: 8 axes, radius 100, centred at (160,150)
+  function pt(a, v) {
+    var ang = Math.PI * 2 * a / 8 - Math.PI / 2, r = 100 * v / 10;
+    return (160 + r * Math.cos(ang)).toFixed(1) + "," + (150 + r * Math.sin(ang)).toFixed(1);
+  }
+  function poly(vals) { var p = []; for (var a = 0; a < 8; a++) p.push(pt(a, vals[a])); return p.join(" "); }
+  var svg = '<svg class="wr-radar" viewBox="0 0 320 300" role="img" aria-label="' + escapeHtml(m.name) + "'s scores" +
+    (others.length ? " drawn over the rest of the team's best scores" : "") + '">';
+  for (var ring = 1; ring <= 2; ring++) svg += '<polygon class="grid" points="' + poly([5 * ring, 5 * ring, 5 * ring, 5 * ring, 5 * ring, 5 * ring, 5 * ring, 5 * ring]) + '"/>';
+  if (others.length) svg += '<polygon class="team" points="' + poly(best) + '"/>';
+  svg += '<polygon class="me" points="' + poly(sc) + '"/>';
+  for (a = 0; a < 8; a++) {
+    var ang = Math.PI * 2 * a / 8 - Math.PI / 2, lx = 160 + 124 * Math.cos(ang), ly = 150 + 124 * Math.sin(ang) + 4;
+    var anchor = Math.abs(Math.cos(ang)) < 0.3 ? "middle" : Math.cos(ang) > 0 ? "start" : "end";
+    svg += '<text class="lbl' + (leads.indexOf(a) !== -1 ? ' lead' : '') + '" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '">' + RESULT_LABELS[a] + '</text>';
+  }
+  svg += '</svg>';
+
+  var html = '<div class="wiz-result">' +
+    '<h4 id="wiz-result-title" tabindex="-1">' + (isEdit ? "Saved: " : "") + name + (isEdit ? "" : " is on the roster") + '</h4>' +
+    '<div class="wr-profile">' + prof.label + ' &middot; ' + total + '/80</div>' +
+    svg +
+    '<div class="wr-legend" aria-hidden="true"><span>' + name + '</span>' + (others.length ? '<span class="t">Rest of the team, best score</span>' : '') + '</div>' +
+    '<p class="wr-insight">' + insight + '</p>' +
+    '<div class="wr-actions">' +
+      '<button class="btn btn-tonal" onclick="startAnotherAssessment()"><svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add another person</button>' +
+      '<button class="btn btn-primary" onclick="closeWizard()">See the team</button>' +
+    '</div></div>';
+
+  for (var st = 0; st < WIZARD_STEPS; st++) document.getElementById("wiz-step-" + st).className = "wizard-step";
+  var res = document.getElementById("wiz-step-result");
+  res.innerHTML = html;
+  res.className = "wizard-step active";
+  document.querySelector("#wizard-modal .wizard-modal").classList.add("result-mode");
+  document.getElementById("wizard-title").textContent = isEdit ? "Assessment updated" : "Assessment added";
+  document.getElementById("wizard-body").scrollTop = 0;
+  document.getElementById("wiz-result-title").focus();
+}
+
+// From the completion screen: reset the wizard for the next person without closing it
+function startAnotherAssessment() {
+  wizardStep = 0;
+  wizardScores = [0,0,0,0,0,0,0,0];
+  wizardEditIndex = -1;
+  buildWizardBody();
+  renderWizardStep();
+  document.getElementById("wizard-name").focus();
 }
 
 function wizardBack() {
