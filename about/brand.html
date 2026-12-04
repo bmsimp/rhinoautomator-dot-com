@@ -132,11 +132,12 @@ pageCss: |2
       }
       .speaker-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
       .speaker-head { display: flex; gap: 12px; margin-bottom: 12px; align-items: center; }
-      .speaker-mark { font-family: var(--ff-display); font-size: var(--fs-h4); color: var(--silver); letter-spacing: 0.04em; }
+      /* White at 24px counts as large text: 3.7:1 on cobalt clears the 3:1 bar (silver was 2.6:1) */
+      .speaker-mark { font-family: var(--ff-display); font-size: 1.5rem; color: #fff; letter-spacing: 0.04em; }
       .speaker-name { font-family: var(--ff-display); font-size: var(--fs-h4); letter-spacing: 0.04em; line-height: 1.1; color: var(--text); }
       .speaker-talk { font-family: var(--ff-display); font-size: var(--fs-body); letter-spacing: 0.05em; }
       .speaker-talk + .note { margin-top: 8px; }
-      .speaker-domain { margin-top: 10px; font-family: var(--ff-mono); font-size: var(--fs-meta); color: var(--border); }
+      .speaker-domain { margin-top: 10px; font-family: var(--ff-mono); font-size: var(--fs-meta); color: var(--muted); }
 
       /* Quick reference */
       .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }

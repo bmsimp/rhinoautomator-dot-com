@@ -128,3 +128,28 @@ document.addEventListener('click', function (e) {
     if (!allDropdowns[i].contains(e.target)) setNavDropdownState(allDropdowns[i], false);
   }
 });
+
+// Close a dropdown when keyboard focus moves out of it (disclosure pattern)
+document.addEventListener('focusout', function (e) {
+  var dd = e.target.closest && e.target.closest('.nav-dropdown');
+  if (dd && dd.classList.contains('open') && !(e.relatedTarget && dd.contains(e.relatedTarget))) {
+    setNavDropdownState(dd, false);
+  }
+});
+
+// Escape closes an open dropdown first, then the mobile menu, returning focus to its button
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var openDd = document.querySelector('.nav-dropdown.open');
+  if (openDd) {
+    setNavDropdownState(openDd, false);
+    openDd.querySelector('button').focus();
+    return;
+  }
+  var nav = document.querySelector('.site-nav.open');
+  if (nav) {
+    var toggle = nav.querySelector('.nav-toggle');
+    toggleMobileNav(toggle);
+    toggle.focus();
+  }
+});
