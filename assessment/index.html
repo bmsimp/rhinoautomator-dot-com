@@ -40,7 +40,7 @@ pageCss: |2
       .name-row { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
       .name-row label { font-family: var(--ff-body); font-weight: 600; font-size: var(--fs-assess-body); white-space: nowrap; }
       .name-row input {
-        flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+        flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--outline); border-radius: var(--shape-sm);
         font-size: var(--fs-assess-body); font-family: inherit; background: var(--surface); color: var(--text); transition: border 0.15s;
       }
       .name-row input:focus { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
@@ -49,7 +49,7 @@ pageCss: |2
       .archetype-name { font-family: var(--ff-display); font-weight: 400; font-size: var(--fs-assess-name); flex: 1; letter-spacing: 0.04em; }
       .archetype-desc { font-family: var(--ff-text); font-size: var(--fs-assess-desc); color: var(--muted); margin-top: 2px; }
       .archetype-score-badge {
-        min-width: 36px; height: 36px; border-radius: 8px; background: var(--accent); color: #fff;
+        min-width: 36px; height: 36px; border-radius: var(--shape-md); background: var(--accent); color: #fff;
         display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--fs-assess-badge); flex-shrink: 0;
       }
       /* ── Slider Area ── */
@@ -75,7 +75,7 @@ pageCss: |2
       /* ── Sub-archetypes ── */
       .sub-list { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
       .sub-list-title { font-family: var(--ff-mono); font-size: var(--fs-assess-mono-sm); font-weight: 500; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
-      .sub-item { margin-bottom: 7px; padding: 8px 10px; background: var(--surface-alt); border-radius: 6px; border: 1px solid var(--border); }
+      .sub-item { margin-bottom: 7px; padding: 8px 10px; background: var(--surface-alt); border-radius: var(--shape-sm); border: 1px solid var(--border); }
       .sub-item-name { font-family: var(--ff-body); font-size: var(--fs-assess-body); font-weight: 700; }
       .sub-item-desc { font-family: var(--ff-text); font-size: var(--fs-assess-desc); color: var(--muted); margin-top: 1px; }
       .sub-item-ref { font-family: var(--ff-mono); font-size: var(--fs-assess-mono-sm); color: var(--muted); margin-top: 2px; font-style: normal; letter-spacing: 0.02em; }
@@ -87,17 +87,17 @@ pageCss: |2
 
       /* ── Buttons ── */
       .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-      .btn-success { background: var(--emerald); color: var(--bg); border: none; }
-      .btn-success:hover { background: #2bb585; }
-      .btn-danger { background: transparent; color: var(--risk-text); border: 1.5px solid var(--risk); }
-      .btn-danger:hover { background: rgba(239,68,68,0.08); }
+      /* Hover and press come from the shared .btn state layer in tokens.css */
+      .btn-success { background-color: var(--emerald); color: var(--bg); border: none; }
+      .btn-danger { background-color: transparent; color: var(--risk-text); border: 1.5px solid var(--risk); }
+      .controls-header { flex-direction: column; align-items: flex-start; gap: 14px; }
 
       /* ── Team Tab ── */
       .team-layout { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 440px; gap: 24px; padding: 24px 32px; align-items: start; }
       @media (max-width: 960px) { .team-layout { grid-template-columns: 1fr; } }
       #team-member-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
       #team-member-list.multi-col { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
-      .member-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--surface); }
+      .member-card { border: 1px solid var(--border); border-radius: var(--shape-md); padding: 14px 16px; background: var(--surface); }
       .member-card-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
       .member-card-header { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
       .member-name-display { font-family: var(--ff-display); font-weight: 400; font-size: var(--fs-assess-name); letter-spacing: 0.04em; }
@@ -114,7 +114,7 @@ pageCss: |2
       .has-tip { position: relative; }
       .has-tip:not(.tip-dismissed):is(:hover, :focus-within)::after {
         content: attr(data-tooltip); position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 6px);
-        background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+        background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: var(--shape-sm);
         padding: 6px 10px; font-family: var(--ff-body); font-size: 0.8rem; white-space: nowrap; z-index: 10; cursor: default;
       }
       .has-tip:not(.tip-dismissed):is(:hover, :focus-within)::before {
@@ -147,7 +147,7 @@ pageCss: |2
       /* ── Toast ── */
       .toast {
         position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px);
-        background: var(--surface); color: var(--emerald); padding: 12px 22px; border-radius: 8px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--emerald); padding: 12px 22px; border-radius: var(--shape-sm); border: 1px solid var(--border);
         font-family: var(--ff-mono); font-size: var(--fs-assess-toast); font-weight: 400; box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         transition: transform 0.25s ease; z-index: 1000; pointer-events: none; letter-spacing: 0.04em;
       }
@@ -173,13 +173,24 @@ pageCss: |2
       .modal-scrollable { max-height: 80vh; display: flex; flex-direction: column; }
       .modal-scrollable .modal-body { overflow-y: auto; flex: 1; }
 
-      .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 2000; }
-      .modal-overlay.open { display: flex; }
-      .modal { background: var(--surface); border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(0,0,0,0.5); width: 500px; max-width: 95vw; }
+      /* Dialogs: the scrim fades and the dialog springs up from slightly smaller (M3 Expressive) */
+      .modal-overlay {
+        position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 2000;
+        opacity: 0; pointer-events: none;  /* a closing dialog never catches clicks while it fades */
+        transition: opacity 0.2s var(--ease-out), display 0.2s allow-discrete;
+      }
+      .modal-overlay.open { display: flex; opacity: 1; pointer-events: auto; }
+      .modal-overlay .modal { transform: translateY(12px) scale(0.94); transition: transform var(--spring-gentle-dur) var(--spring-gentle); }
+      .modal-overlay.open .modal { transform: none; }
+      @starting-style {
+        .modal-overlay.open { opacity: 0; }
+        .modal-overlay.open .modal { transform: translateY(12px) scale(0.94); }
+      }
+      .modal { background: var(--surface); border-radius: var(--shape-xxl); overflow: hidden; border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(0,0,0,0.5); width: 500px; max-width: 95vw; }
       .modal-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
       .modal-header h3 { font-family: var(--ff-display); font-size: var(--fs-assess-h2); font-weight: 400; letter-spacing: 0.05em; }
       .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1; width: 40px; height: 40px; margin: -8px -10px -8px 0; border-radius: 50%; }
-      .modal-close:hover { color: var(--text); }
+      .modal-close:hover { color: var(--text); background-color: var(--state-hover); }
       .modal-body { padding: 20px 22px; }
       .modal-footer { padding: 14px 22px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
 
@@ -218,13 +229,13 @@ pageCss: |2
   <div class="team-layout">
     <div>
       <div class="card" style="margin-bottom:16px">
-        <div class="card-header" style="border-bottom:none">
+        <div class="card-header controls-header" style="border-bottom:none">
           <h2>Assessment Control <button class="info-btn" onclick="openHowtoModal()" aria-label="How to use this tool">i</button></h2>
           <div class="action-row" style="margin:0">
-            <button class="btn btn-primary" id="add-assessment-btn" onclick="openWizard()"><span aria-hidden="true">+ </span>Add Assessment</button>
-            <button class="btn btn-outline-silver" onclick="importTeamJSON()"><span aria-hidden="true">&#8679; </span>Import</button>
-            <button class="btn btn-outline-silver" onclick="exportTeamJSON()"><span aria-hidden="true">&#8681; </span>Export</button>
-            <button class="btn btn-outline-silver" onclick="openPdfModal()"><span aria-hidden="true">&#128438; </span>Generate Report</button>
+            <button class="btn btn-primary" id="add-assessment-btn" onclick="openWizard()"><svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add Assessment</button>
+            <button class="btn btn-tonal" onclick="importTeamJSON()"><svg aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>Import</button>
+            <button class="btn btn-tonal" onclick="exportTeamJSON()"><svg aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Export</button>
+            <button class="btn btn-tonal" onclick="openPdfModal()"><svg aria-hidden="true" focusable="false"><use href="#i-report"/></svg>Generate Report</button>
             <button class="btn btn-danger" onclick="clearTeam()">Clear All</button>
           </div>
         </div>
@@ -250,6 +261,17 @@ pageCss: |2
   </div>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- Add Assessment Wizard Modal -->
@@ -263,10 +285,10 @@ pageCss: |2
     <div class="modal-body" id="wizard-body"></div>
     <div class="modal-footer">
       <div class="wizard-footer">
-        <button class="btn btn-outline-silver" id="wizard-back" onclick="wizardBack()"><span aria-hidden="true">&#8592; </span>Back</button>
+        <button class="btn btn-outline-silver" id="wizard-back" onclick="wizardBack()"><svg aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg>Back</button>
         <div class="wizard-footer-right">
           <button class="btn btn-outline-silver" onclick="closeWizard()">Cancel</button>
-          <button class="btn btn-primary" id="wizard-next" onclick="wizardNext()">Next<span aria-hidden="true"> &#8594;</span></button>
+          <button class="btn btn-primary" id="wizard-next" onclick="wizardNext()">Next<svg aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
         </div>
       </div>
     </div>
@@ -277,7 +299,7 @@ pageCss: |2
 <div class="modal-overlay" id="pdf-modal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pdf-title">
     <div class="modal-header">
-      <h3 id="pdf-title"><span aria-hidden="true">&#128438; </span>Generate PDF Report</h3>
+      <h3 id="pdf-title">Generate PDF Report</h3>
       <button class="modal-close" onclick="closePdfModal()" aria-label="Close">&times;</button>
     </div>
     <div class="modal-body">
@@ -311,7 +333,7 @@ pageCss: |2
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline-silver" onclick="closePdfModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="doGenerateReport()"><span aria-hidden="true">&#128438; </span>Generate Report</button>
+      <button class="btn btn-primary" onclick="doGenerateReport()"><svg aria-hidden="true" focusable="false"><use href="#i-report"/></svg>Generate Report</button>
     </div>
   </div>
 </div>
@@ -940,7 +962,7 @@ function renderWizardStep() {
     nextBtn.textContent = wizardEditIndex >= 0 ? "Save Changes" : "Add to Team";
     nextBtn.className = "btn btn-success";
   } else {
-    nextBtn.innerHTML = 'Next<span aria-hidden="true"> &#8594;</span>';
+    nextBtn.innerHTML = 'Next<svg aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>';
     nextBtn.className = "btn btn-primary";
   }
 

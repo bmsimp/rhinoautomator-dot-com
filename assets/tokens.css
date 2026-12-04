@@ -22,6 +22,37 @@
   --text:        #F0F6FF;
   --muted:       #8B9EB8;
 
+  /* ── Colour roles (Material 3 Expressive, mapped onto the brand palette) ──
+     Tonal containers are the brand hue mixed into --bg; text on them is >= 7:1. */
+  --primary:                #2563EB;  /* filled button container: white text 5.2:1 */
+  --on-primary:             #FFFFFF;
+  --primary-container:      #18305A;  /* cobalt at ~26% over --bg */
+  --on-primary-container:   #BFDBFE;  /* 9.2:1 on --primary-container */
+  --secondary-container:    #12312B;  /* emerald at ~16% over --bg: active nav indicator */
+  --on-secondary-container: #34D399;  /* 7.3:1 */
+  --outline:                #5B6B85;  /* control outlines: 3.5:1 on --bg, 3.2:1 on --surface */
+  --state-hover:            rgba(240,246,255,0.08);  /* state layers over any container */
+  --state-press:            rgba(240,246,255,0.14);
+
+  /* ── Shape scale ── */
+  --shape-xs:   4px;
+  --shape-sm:   8px;
+  --shape-md:   12px;
+  --shape-lg:   16px;
+  --shape-xl:   20px;
+  --shape-xxl:  28px;
+  --shape-full: 999px;
+
+  /* ── Motion: M3 Expressive springs sampled into linear() ──
+     fast   = damping 0.6, stiffness 800 (small things: buttons, chevrons, menus) ~10% overshoot
+     gentle = damping 0.8, stiffness 380 (larger things: dialogs, panels) ~1.5% overshoot
+     effects (colour, opacity) never overshoot: use --ease-out. */
+  --spring-fast: linear(0, 0.054, 0.185, 0.352, 0.527, 0.69, 0.827, 0.934, 1.011, 1.06, 1.086, 1.095, 1.091, 1.079, 1.063, 1.047, 1.031, 1.018, 1.007, 1, 0.995, 0.992, 0.991, 0.991, 0.992, 0.994, 0.995, 0.997, 1);
+  --spring-fast-dur: 350ms;
+  --spring-gentle: linear(0, 0.037, 0.125, 0.239, 0.363, 0.483, 0.594, 0.69, 0.772, 0.839, 0.891, 0.932, 0.961, 0.983, 0.997, 1.007, 1.012, 1.015, 1.015, 1.015, 1.013, 1.011, 1.009, 1.008, 1.006, 1.005, 1.003, 1.002, 1);
+  --spring-gentle-dur: 420ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);  /* M3 emphasized decelerate */
+
   /* ── Font Families ── */
   --ff-display:   'Bebas Neue', sans-serif;
   --ff-body:      'Barlow Condensed', sans-serif;  /* UI: nav, buttons, labels, short titles */
@@ -105,6 +136,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: var(--ff-body); background: var(--bg); color: var(--text); min-height: 100vh; }
 a { text-decoration: none; }
+::selection { background: var(--primary-container); color: var(--text); }
+html { accent-color: var(--cobalt); caret-color: var(--emerald); }
 /* Running text uses regular Barlow; anything that sets its own font-family (mono captions, UI labels) still wins */
 p, li, td, dd, blockquote, figcaption { font-family: var(--ff-text); }
 
@@ -135,7 +168,7 @@ p, li, td, dd, blockquote, figcaption { font-family: var(--ff-text); }
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 300;
   background: #2563EB; color: #fff; padding: 10px 18px;
-  border-radius: 0 0 6px 0; font-family: var(--ff-body); font-weight: 600;
+  border-radius: 0 0 var(--shape-md) 0; font-family: var(--ff-body); font-weight: 600;
   font-size: var(--fs-nav-link); letter-spacing: 0.06em; text-transform: uppercase;
 }
 .skip-link:focus { left: 0; }
@@ -145,40 +178,52 @@ p, li, td, dd, blockquote, figcaption { font-family: var(--ff-text); }
   display: flex; align-items: center; gap: 10px;
 }
 .site-nav .logo .logo-text span { color: var(--silver); }
-.site-nav .links { display: flex; gap: 24px; align-items: center; }
+/* Nav items are pills: a state layer on hover, a tonal emerald indicator when active */
+.site-nav .links { display: flex; gap: 4px; align-items: center; }
+.site-nav .links > a, .nav-dropdown > button {
+  padding: 8px 14px; border-radius: var(--shape-full);
+  transition: color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
+}
 .site-nav .links a {
   font-weight: 600; font-size: var(--fs-nav-link); letter-spacing: 0.09em; text-transform: uppercase;
-  color: var(--muted); transition: color 0.15s;
+  color: var(--muted);
 }
-.site-nav .links a:hover { color: var(--text); }
-.site-nav .links a.active { color: var(--emerald); }
+.site-nav .links > a:hover, .nav-dropdown > button:hover { color: var(--text); background-color: var(--state-hover); }
+.site-nav .links > a.active, .nav-dropdown > button.active {
+  color: var(--on-secondary-container); background-color: var(--secondary-container);
+}
 
 /* Nav dropdown */
 .nav-dropdown { position: relative; }
 .nav-dropdown > button {
-  display: flex; align-items: center; gap: 4px; background: none; border: 0; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; background: none; border: 0; cursor: pointer;
   font-family: var(--ff-body); font-weight: 600; font-size: var(--fs-nav-link); letter-spacing: 0.09em;
-  text-transform: uppercase; color: var(--muted); transition: color 0.15s;
+  text-transform: uppercase; color: var(--muted);
 }
-.nav-dropdown > button:hover { color: var(--text); }
-.nav-dropdown > button.active { color: var(--emerald); }
-.nav-dropdown > button .dd-arrow { font-size: var(--fs-nav-arrow); transition: transform 0.2s; }
+.nav-dropdown > button .dd-arrow { width: 14px; height: 14px; transition: transform var(--spring-fast-dur) var(--spring-fast); }
 .nav-dropdown.open > button .dd-arrow { transform: rotate(180deg); }
+/* Menu springs open from its trigger; display is animated discretely so it can fade out too */
 .nav-dropdown-menu {
   display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 200;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.35); min-width: 180px; overflow: hidden;
+  background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--shape-lg);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35); min-width: 200px; padding: 6px;
+  opacity: 0; transform: translateY(-6px) scale(0.96); transform-origin: top left;
+  transition: opacity 0.15s var(--ease-out), transform var(--spring-fast-dur) var(--spring-fast),
+              display var(--spring-fast-dur) allow-discrete;
 }
-.nav-dropdown.open .nav-dropdown-menu { display: block; }
+.nav-dropdown.open .nav-dropdown-menu { display: block; opacity: 1; transform: none; }
+@starting-style { .nav-dropdown.open .nav-dropdown-menu { opacity: 0; transform: translateY(-6px) scale(0.96); } }
 .nav-dropdown-menu a {
-  display: block; padding: 10px 18px; font-weight: 600; font-size: var(--fs-nav-link);
-  letter-spacing: 0.06em; color: var(--muted); transition: all 0.12s; text-transform: uppercase;
+  display: block; padding: 10px 14px; border-radius: var(--shape-md); font-weight: 600; font-size: var(--fs-nav-link);
+  letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase;
+  transition: color 0.12s var(--ease-out), background-color 0.12s var(--ease-out);
 }
-.nav-dropdown-menu a:hover { background: rgba(59,130,246,0.08); color: var(--emerald); }
+.nav-dropdown-menu a:hover { background-color: var(--state-hover); color: var(--text); }
+.nav-dropdown-menu a.active { background-color: var(--secondary-container); color: var(--on-secondary-container); }
 
 /* Mobile nav toggle (hidden on desktop) */
 .nav-toggle {
-  display: none; background: none; border: 1px solid var(--border); border-radius: 6px;
+  display: none; background: none; border: 1px solid var(--outline); border-radius: var(--shape-md);
   padding: 12px 13px; cursor: pointer;
 }
 .nav-toggle span { display: block; width: 18px; height: 2px; background: var(--text); margin: 3px 0; border-radius: 1px; }
@@ -191,12 +236,12 @@ p, li, td, dd, blockquote, figcaption { font-family: var(--ff-text); }
     gap: 0; padding-top: 12px;
   }
   .site-nav.open .links { display: flex; }
-  .site-nav .links > a, .site-nav .nav-dropdown > button { display: flex; align-items: center; min-height: 44px; padding: 10px 0; }
+  .site-nav .links > a, .site-nav .nav-dropdown > button { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 10px 16px; }
   .nav-dropdown-menu {
     position: static; box-shadow: none; border: none; background: transparent;
-    min-width: 0; border-left: 1px solid var(--border); border-radius: 0; margin: 0 0 6px 6px;
+    min-width: 0; padding: 0 0 6px 16px; transform-origin: top center;
   }
-  .nav-dropdown-menu a { display: flex; align-items: center; min-height: 44px; padding: 8px 0 8px 14px; }
+  .nav-dropdown-menu a { display: flex; align-items: center; min-height: 44px; padding: 8px 16px; }
 }
 
 
@@ -204,17 +249,25 @@ p, li, td, dd, blockquote, figcaption { font-family: var(--ff-text); }
    BUTTONS
    ════════════════════════════════════ */
 
+/* Pill buttons. Hover and press add a state layer over whatever the variant's container is;
+   pressing morphs the corners tighter on the fast spring (M3 Expressive shape morph). */
 .btn {
+  --state: transparent;
   font-family: var(--ff-body); font-weight: 700; font-size: var(--fs-btn);
   letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 28px;
-  border-radius: 4px; cursor: pointer; transition: all 0.15s; display: inline-block;
+  border-radius: var(--shape-full); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background-image: linear-gradient(var(--state), var(--state));
+  transition: border-radius var(--spring-fast-dur) var(--spring-fast),
+              background-color 0.15s var(--ease-out), color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
 }
-.btn-primary { background: #2563EB; color: #fff; border: none; }
-.btn-primary:hover { background: #1D4ED8; }
-.btn-outline-emerald { background: transparent; color: var(--emerald); border: 1.5px solid var(--emerald); }
-.btn-outline-emerald:hover { background: rgba(52,211,153,0.08); }
-.btn-outline-silver { background: transparent; color: var(--silver); border: 1.5px solid var(--border); }
-.btn-outline-silver:hover { background: rgba(209,220,232,0.05); }
+.btn:hover { --state: var(--state-hover); }
+.btn:active { --state: var(--state-press); border-radius: var(--shape-md); }
+.btn svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+.btn-primary { background-color: var(--primary); color: var(--on-primary); border: none; }
+.btn-tonal { background-color: var(--primary-container); color: var(--on-primary-container); border: none; }
+.btn-outline-emerald { background-color: transparent; color: var(--emerald); border: 1.5px solid var(--emerald); }
+.btn-outline-silver { background-color: transparent; color: var(--silver); border: 1.5px solid var(--outline); }
 
 
 /* ════════════════════════════════════
@@ -237,8 +290,8 @@ p, li, td, dd, blockquote, figcaption { font-family: var(--ff-text); }
    ════════════════════════════════════ */
 
 .card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  padding: 24px; transition: border-color 0.2s;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--shape-lg);
+  padding: 24px; transition: border-color 0.2s var(--ease-out);
 }
 /* Hover affordance only on interactive cards (links + accordion triggers) */
 a.card:hover, .card.arch-card:hover { border-color: var(--cobalt); }
@@ -273,7 +326,7 @@ a.card:hover, .card.arch-card:hover { border-color: var(--cobalt); }
 
 .video-embed {
   position: relative; width: 100%; padding-bottom: 56.25%; /* 16:9 */
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--shape-lg);
   overflow: hidden;
 }
 .video-embed iframe {
@@ -286,7 +339,7 @@ a.card:hover, .card.arch-card:hover { border-color: var(--cobalt); }
    ════════════════════════════════════ */
 
 .icon-box {
-  width: 48px; height: 48px; border-radius: 8px; background: rgba(59,130,246,0.12);
+  width: 48px; height: 48px; border-radius: var(--shape-md); background: rgba(59,130,246,0.12);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   color: var(--cobalt);
 }
@@ -298,7 +351,7 @@ a.card:hover, .card.arch-card:hover { border-color: var(--cobalt); }
 
 .link-card { display: flex; align-items: center; gap: 14px; }
 .link-icon {
-  width: 40px; height: 40px; border-radius: 8px; display: flex;
+  width: 40px; height: 40px; border-radius: var(--shape-md); display: flex;
   align-items: center; justify-content: center; flex-shrink: 0;
   font-size: 1.125rem; color: var(--cobalt); background: rgba(59,130,246,0.12);
 }
@@ -314,8 +367,8 @@ a.card:hover, .card.arch-card:hover { border-color: var(--cobalt); }
   font-family: var(--ff-mono); font-size: var(--fs-tag); color: var(--muted);
   margin-top: 2px;
 }
-.link-arrow { color: var(--muted); flex-shrink: 0; transition: color 0.2s; }
-.link-card:hover .link-arrow { color: var(--cobalt); }
+.link-arrow { color: var(--muted); flex-shrink: 0; transition: color 0.2s var(--ease-out), transform var(--spring-fast-dur) var(--spring-fast); }
+.link-card:hover .link-arrow { color: var(--cobalt); transform: translateX(3px); }
 
 
 /* ════════════════════════════════════

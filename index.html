@@ -141,7 +141,7 @@ pageCss: |2
         color: var(--text); line-height: 1.3; transition: color 0.15s;
       }
       .proof-why { grid-column: 2; grid-row: 2; margin: 0; font-size: var(--fs-body); color: var(--muted); line-height: 1.5; }
-      .proof-arrow { grid-column: 3; grid-row: 1 / span 2; align-self: center; color: var(--muted); transition: color 0.15s, transform 0.15s; }
+      .proof-arrow { grid-column: 3; grid-row: 1 / span 2; align-self: center; color: var(--muted); transition: color 0.15s var(--ease-out), transform var(--spring-fast-dur) var(--spring-fast); }
       .proof-row:hover .proof-title { color: var(--cobalt); }
       .proof-row:hover .proof-arrow { color: var(--emerald); transform: translateX(3px); }
       @media (max-width: 700px) {
@@ -235,7 +235,7 @@ pageCss: |2
         <p class="hero-sub">For MSPs and IT teams: your team doesn't need a developer to automate. <strong>It needs the right mix of people.</strong> Find out who covers what across the 8 Archetypes of Automation, and where the gaps are.</p>
         <div class="btn-row">
           <a href="/assessment/" class="btn btn-primary">Start the assessment</a>
-          <a href="/framework/" class="btn btn-outline-emerald">Explore the framework</a>
+          <a href="/framework/" class="btn btn-tonal">Explore the framework</a>
         </div>
         <p class="hero-note">About 10 minutes. Score yourself on 8 archetypes, then overlay your team.</p>
       </div>

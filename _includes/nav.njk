@@ -7,7 +7,7 @@
   <div class="links" id="site-nav-links">
     <a href="/" class="{{ 'active' if navActive == 'home' }}"{% if navActive == 'home' %} aria-current="page"{% endif %}>Home</a>
     <div class="nav-dropdown" id="fw-dropdown">
-      <button type="button" class="{{ 'active' if navActive in ['framework-about', 'framework-assessment'] }}" aria-expanded="false" aria-controls="fw-menu" onclick="toggleNavDropdown(event, 'fw-dropdown')">Framework <span class="dd-arrow" aria-hidden="true">&#9660;</span></button>
+      <button type="button" class="{{ 'active' if navActive in ['framework-about', 'framework-assessment'] }}" aria-expanded="false" aria-controls="fw-menu" onclick="toggleNavDropdown(event, 'fw-dropdown')">Framework <svg class="dd-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="nav-dropdown-menu" id="fw-menu">
         <a href="/framework/" class="{{ 'active' if navActive == 'framework-about' }}"{% if navActive == 'framework-about' %} aria-current="page"{% endif %}>About<span class="sr-only"> the Framework</span></a>
         <a href="/assessment/" class="{{ 'active' if navActive == 'framework-assessment' }}"{% if navActive == 'framework-assessment' %} aria-current="page"{% endif %}>Assessment Tool</a>
