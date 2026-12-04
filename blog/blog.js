@@ -1,6 +1,6 @@
 // Blog sidebar interaction
 // The sidebar markup is baked in at build time (_includes/sidebar.njk); this script
-// highlights the active page (from the aside's data-active attribute, set per page
+// highlights the active page (from the sidebar nav's data-active attribute, set per page
 // via blogActive front matter) and expands its ancestor sections.
 
 (function () {
@@ -14,6 +14,7 @@
   for (var i = 0; i < links.length; i++) {
     if (links[i].getAttribute('data-blog-nav') !== active) continue;
     links[i].classList.add('active');
+    links[i].setAttribute('aria-current', 'page');
 
     // If this is a sub-item, expand all ancestor sections
     var subItems = links[i].closest('.sub-items');
@@ -55,4 +56,11 @@ function toggleBlogSection(e, id) {
     }
     // Otherwise, let the browser navigate to the href (index page)
   }
+}
+
+// Narrow screens: show or hide the sidebar tree above the post
+function toggleBlogNav(btn) {
+  var nav = btn.closest('.blog-sidebar');
+  var open = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }

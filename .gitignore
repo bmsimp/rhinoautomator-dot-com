@@ -7,3 +7,6 @@ _site/
 
 # Impeccable design tool cache
 .impeccable/hook.cache.json
+
+# Accessibility audit output (npm run audit:a11y)
+a11y-report/

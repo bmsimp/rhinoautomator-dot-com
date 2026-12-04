@@ -5,28 +5,35 @@ navActive: "framework-about"
 pageCss: |2
       /* Archetype cards — collapsible */
       .arch-card { margin-bottom: 14px; overflow: hidden; padding: 0; }
+      .arch-card .arch-heading { margin: 0; font-size: inherit; font-weight: 400; letter-spacing: normal; }
       .arch-card-trigger {
-        padding: 20px 22px; cursor: pointer; display: flex; align-items: center;
+        width: 100%; padding: 20px 22px; cursor: pointer; display: flex; align-items: center;
         justify-content: space-between; gap: 12px; user-select: none;
+        background: none; border: 0; color: inherit; text-align: left; font: inherit;
       }
+      .arch-card-trigger:focus-visible { outline-offset: -4px; }
       .arch-card-trigger:hover { background: rgba(59,130,246,0.04); }
       .arch-card-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
       .arch-num {
-        width: 36px; height: 36px; border-radius: 50%; background: var(--cobalt); color: #fff;
+        width: 36px; height: 36px; border-radius: 50%; background: var(--cobalt); color: var(--bg);
         display: flex; align-items: center; justify-content: center;
         font-family: var(--ff-mono); font-size: var(--fs-body); font-weight: 500; flex-shrink: 0;
       }
       .arch-title-wrap { flex: 1; min-width: 0; }
-      .arch-title-wrap h3 { margin: 0; font-size: 1.625rem; }
-      .arch-card-desc { font-size: var(--fs-body); color: var(--muted); line-height: 1.5; margin-top: 2px; }
+      .arch-title-wrap { display: block; }
+      .arch-title { display: block; font-family: var(--ff-display); font-size: 1.625rem; letter-spacing: 0.04em; color: var(--text); }
+      .arch-card-desc { display: block; font-family: var(--ff-text); font-size: var(--fs-body); color: var(--muted); line-height: 1.5; margin-top: 2px; }
       .arch-chevron {
         font-size: 1.25rem; color: var(--muted); transition: transform 0.25s; flex-shrink: 0;
       }
       .arch-card.open .arch-chevron { transform: rotate(180deg); }
       .arch-card.open .arch-chevron { color: var(--cobalt); }
+      /* visibility keeps collapsed links out of the tab order and the accessibility tree */
       .arch-body {
-        max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+        max-height: 0; overflow: hidden; visibility: hidden;
+        transition: max-height 0.35s ease, visibility 0s 0.35s;
       }
+      .arch-card.open .arch-body { visibility: visible; transition: max-height 0.35s ease, visibility 0s; }
       .arch-body-inner { padding: 0 22px 22px; }
       .arch-intro { font-size: var(--fs-body); color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
       .sub-list { display: flex; flex-direction: column; gap: 10px; }
@@ -62,17 +69,19 @@ pageCss: |2
 
     <!-- 1. Process & Knowledge Holding -->
     <div class="card arch-card" id="arch-1" data-nav-label="1. Process & Knowledge" data-nav-indent>
-      <div class="arch-card-trigger" onclick="toggleArch('arch-1')">
-        <div class="arch-card-left">
-          <div class="arch-num">1</div>
-          <div class="arch-title-wrap">
-            <h3>PROCESS &amp; KNOWLEDGE HOLDING</h3>
-            <div class="arch-card-desc">Understanding, retaining, and communicating how work actually happens</div>
-          </div>
-        </div>
-        <div class="arch-chevron">&#9660;</div>
-      </div>
-      <div class="arch-body">
+      <h3 class="arch-heading">
+        <button type="button" class="arch-card-trigger" aria-expanded="false" aria-controls="arch-1-body" onclick="toggleArch('arch-1')">
+          <span class="arch-card-left">
+            <span class="arch-num" aria-hidden="true">1</span>
+            <span class="arch-title-wrap">
+              <span class="arch-title">PROCESS &amp; KNOWLEDGE HOLDING</span>
+              <span class="arch-card-desc">Understanding, retaining, and communicating how work actually happens</span>
+            </span>
+          </span>
+          <span class="arch-chevron" aria-hidden="true">&#9660;</span>
+        </button>
+      </h3>
+      <div class="arch-body" id="arch-1-body">
         <div class="arch-body-inner">
           <div class="arch-intro">Every automation starts with understanding the process it replaces. This archetype cluster covers the people who hold that knowledge which is often undocumented, frequently locked in one person&rsquo;s head, and always more complex than it appears on paper. Without these roles, teams automate what they <em>think</em> the process is, not what it <em>actually</em> is.</div>
           <div class="sub-list">
@@ -127,17 +136,19 @@ pageCss: |2
 
     <!-- 2. Problem Definition -->
     <div class="card arch-card" id="arch-2" data-nav-label="2. Problem Definition" data-nav-indent>
-      <div class="arch-card-trigger" onclick="toggleArch('arch-2')">
-        <div class="arch-card-left">
-          <div class="arch-num">2</div>
-          <div class="arch-title-wrap">
-            <h3>PROBLEM DEFINITION</h3>
-            <div class="arch-card-desc">Identifying, articulating, and prioritizing what is worth automating</div>
-          </div>
-        </div>
-        <div class="arch-chevron">&#9660;</div>
-      </div>
-      <div class="arch-body">
+      <h3 class="arch-heading">
+        <button type="button" class="arch-card-trigger" aria-expanded="false" aria-controls="arch-2-body" onclick="toggleArch('arch-2')">
+          <span class="arch-card-left">
+            <span class="arch-num" aria-hidden="true">2</span>
+            <span class="arch-title-wrap">
+              <span class="arch-title">PROBLEM DEFINITION</span>
+              <span class="arch-card-desc">Identifying, articulating, and prioritizing what is worth automating</span>
+            </span>
+          </span>
+          <span class="arch-chevron" aria-hidden="true">&#9660;</span>
+        </button>
+      </h3>
+      <div class="arch-body" id="arch-2-body">
         <div class="arch-body-inner">
           <div class="arch-intro">Before anyone touches a tool, someone needs to define the problem clearly. These sub-archetypes focus on identifying friction, spotting bottlenecks, keeping scope realistic, and questioning whether the stated problem is even the real one. Skipping this step is the fastest path to building the wrong thing.</div>
           <div class="sub-list">
@@ -192,17 +203,19 @@ pageCss: |2
 
     <!-- 3. Design & Logic Thinking -->
     <div class="card arch-card" id="arch-3" data-nav-label="3. Design & Logic" data-nav-indent>
-      <div class="arch-card-trigger" onclick="toggleArch('arch-3')">
-        <div class="arch-card-left">
-          <div class="arch-num">3</div>
-          <div class="arch-title-wrap">
-            <h3>DESIGN &amp; LOGIC THINKING</h3>
-            <div class="arch-card-desc">Translating real-world processes into explicit logic before touching any tool</div>
-          </div>
-        </div>
-        <div class="arch-chevron">&#9660;</div>
-      </div>
-      <div class="arch-body">
+      <h3 class="arch-heading">
+        <button type="button" class="arch-card-trigger" aria-expanded="false" aria-controls="arch-3-body" onclick="toggleArch('arch-3')">
+          <span class="arch-card-left">
+            <span class="arch-num" aria-hidden="true">3</span>
+            <span class="arch-title-wrap">
+              <span class="arch-title">DESIGN &amp; LOGIC THINKING</span>
+              <span class="arch-card-desc">Translating real-world processes into explicit logic before touching any tool</span>
+            </span>
+          </span>
+          <span class="arch-chevron" aria-hidden="true">&#9660;</span>
+        </button>
+      </h3>
+      <div class="arch-body" id="arch-3-body">
         <div class="arch-body-inner">
           <div class="arch-intro">This is where process knowledge becomes automation logic. These sub-archetypes think in structures like conditions, sequences, data flows, and failure modes without necessarily writing code. They turn vague verbal descriptions into explicit, testable logic that a builder can implement. This is the bridge between &ldquo;we know how it works&rdquo; and &ldquo;we can automate it.&rdquo;</div>
           <div class="sub-list">
@@ -264,17 +277,19 @@ pageCss: |2
 
     <!-- 4. Communication & Translation -->
     <div class="card arch-card" id="arch-4" data-nav-label="4. Communication" data-nav-indent>
-      <div class="arch-card-trigger" onclick="toggleArch('arch-4')">
-        <div class="arch-card-left">
-          <div class="arch-num">4</div>
-          <div class="arch-title-wrap">
-            <h3>COMMUNICATION &amp; TRANSLATION</h3>
-            <div class="arch-card-desc">Bridging the gap between process owners and builders</div>
-          </div>
-        </div>
-        <div class="arch-chevron">&#9660;</div>
-      </div>
-      <div class="arch-body">
+      <h3 class="arch-heading">
+        <button type="button" class="arch-card-trigger" aria-expanded="false" aria-controls="arch-4-body" onclick="toggleArch('arch-4')">
+          <span class="arch-card-left">
+            <span class="arch-num" aria-hidden="true">4</span>
+            <span class="arch-title-wrap">
+              <span class="arch-title">COMMUNICATION &amp; TRANSLATION</span>
+              <span class="arch-card-desc">Bridging the gap between process owners and builders</span>
+            </span>
+          </span>
+          <span class="arch-chevron" aria-hidden="true">&#9660;</span>
+        </button>
+      </h3>
+      <div class="arch-body" id="arch-4-body">
         <div class="arch-body-inner">
           <div class="arch-intro">Automation projects fail politically as often as they fail technically. This cluster covers the people who translate between worlds turning business language into technical requirements, managing stakeholder expectations, and making sure the work outlives its creator through training and documentation.</div>
           <div class="sub-list">
@@ -325,17 +340,19 @@ pageCss: |2
 
     <!-- 5. Building & Implementation -->
     <div class="card arch-card" id="arch-5" data-nav-label="5. Building" data-nav-indent>
-      <div class="arch-card-trigger" onclick="toggleArch('arch-5')">
-        <div class="arch-card-left">
-          <div class="arch-num">5</div>
-          <div class="arch-title-wrap">
-            <h3>BUILDING &amp; IMPLEMENTATION</h3>
-            <div class="arch-card-desc">Constructing automations using tools, AI, or both</div>
-          </div>
-        </div>
-        <div class="arch-chevron">&#9660;</div>
-      </div>
-      <div class="arch-body">
+      <h3 class="arch-heading">
+        <button type="button" class="arch-card-trigger" aria-expanded="false" aria-controls="arch-5-body" onclick="toggleArch('arch-5')">
+          <span class="arch-card-left">
+            <span class="arch-num" aria-hidden="true">5</span>
+            <span class="arch-title-wrap">
+              <span class="arch-title">BUILDING &amp; IMPLEMENTATION</span>
+              <span class="arch-card-desc">Constructing automations using tools, AI, or both</span>
+            </span>
+          </span>
+          <span class="arch-chevron" aria-hidden="true">&#9660;</span>
+        </button>
+      </h3>
+      <div class="arch-body" id="arch-5-body">
         <div class="arch-body-inner">
           <div class="arch-intro">This is where the actual construction happens. But &ldquo;building&rdquo; in automation is broader than just coding. It includes rapid prototyping to test ideas, finishing the unglamorous last 20%, picking up new tools intuitively, leveraging AI as a building partner, and thinking across system boundaries. Not every builder writes code; many use low-code/no-code platforms and AI tools.</div>
           <div class="sub-list">
@@ -401,17 +418,19 @@ pageCss: |2
 
     <!-- 6. Quality & Oversight -->
     <div class="card arch-card" id="arch-6" data-nav-label="6. Quality & Oversight" data-nav-indent>
-      <div class="arch-card-trigger" onclick="toggleArch('arch-6')">
-        <div class="arch-card-left">
-          <div class="arch-num">6</div>
-          <div class="arch-title-wrap">
-            <h3>QUALITY &amp; OVERSIGHT</h3>
-            <div class="arch-card-desc">Verifying automations work correctly, including failure scenarios</div>
-          </div>
-        </div>
-        <div class="arch-chevron">&#9660;</div>
-      </div>
-      <div class="arch-body">
+      <h3 class="arch-heading">
+        <button type="button" class="arch-card-trigger" aria-expanded="false" aria-controls="arch-6-body" onclick="toggleArch('arch-6')">
+          <span class="arch-card-left">
+            <span class="arch-num" aria-hidden="true">6</span>
+            <span class="arch-title-wrap">
+              <span class="arch-title">QUALITY &amp; OVERSIGHT</span>
+              <span class="arch-card-desc">Verifying automations work correctly, including failure scenarios</span>
+            </span>
+          </span>
+          <span class="arch-chevron" aria-hidden="true">&#9660;</span>
+        </button>
+      </h3>
+      <div class="arch-body" id="arch-6-body">
         <div class="arch-body-inner">
           <div class="arch-intro">Building an automation is only half the work. This archetype cluster covers the people who make sure it actually works&#x3b; not just on the happy path, but with bad data, missing inputs, and unexpected failures. They also ensure there&rsquo;s visibility into what&rsquo;s running so problems don&rsquo;t fail silently.</div>
           <div class="sub-list">
@@ -454,17 +473,19 @@ pageCss: |2
 
     <!-- 7. Human & Organizational Awareness -->
     <div class="card arch-card" id="arch-7" data-nav-label="7. Human & Org" data-nav-indent>
-      <div class="arch-card-trigger" onclick="toggleArch('arch-7')">
-        <div class="arch-card-left">
-          <div class="arch-num">7</div>
-          <div class="arch-title-wrap">
-            <h3>HUMAN &amp; ORGANIZATIONAL AWARENESS</h3>
-            <div class="arch-card-desc">Managing adoption, resistance, ownership, and compliance</div>
-          </div>
-        </div>
-        <div class="arch-chevron">&#9660;</div>
-      </div>
-      <div class="arch-body">
+      <h3 class="arch-heading">
+        <button type="button" class="arch-card-trigger" aria-expanded="false" aria-controls="arch-7-body" onclick="toggleArch('arch-7')">
+          <span class="arch-card-left">
+            <span class="arch-num" aria-hidden="true">7</span>
+            <span class="arch-title-wrap">
+              <span class="arch-title">HUMAN &amp; ORGANIZATIONAL AWARENESS</span>
+              <span class="arch-card-desc">Managing adoption, resistance, ownership, and compliance</span>
+            </span>
+          </span>
+          <span class="arch-chevron" aria-hidden="true">&#9660;</span>
+        </button>
+      </h3>
+      <div class="arch-body" id="arch-7-body">
         <div class="arch-body-inner">
           <div class="arch-intro">The most technically perfect automation fails if no one uses it, if it violates a policy, or if no one maintains it after launch. This cluster covers the human side&#x3a; the champions who drive adoption, the skeptics who improve outcomes by pushing back, the reluctant users whose confusion is a signal, the compliance voice who prevents regulatory disasters, and the ownership taker who keeps things running.</div>
           <div class="sub-list">
@@ -528,17 +549,19 @@ pageCss: |2
 
     <!-- 8. Strategic & Vision Thinking -->
     <div class="card arch-card" id="arch-8" data-nav-label="8. Strategic & Vision" data-nav-indent>
-      <div class="arch-card-trigger" onclick="toggleArch('arch-8')">
-        <div class="arch-card-left">
-          <div class="arch-num">8</div>
-          <div class="arch-title-wrap">
-            <h3>STRATEGIC &amp; VISION THINKING</h3>
-            <div class="arch-card-desc">Connecting automation work to measurable business outcomes</div>
-          </div>
-        </div>
-        <div class="arch-chevron">&#9660;</div>
-      </div>
-      <div class="arch-body">
+      <h3 class="arch-heading">
+        <button type="button" class="arch-card-trigger" aria-expanded="false" aria-controls="arch-8-body" onclick="toggleArch('arch-8')">
+          <span class="arch-card-left">
+            <span class="arch-num" aria-hidden="true">8</span>
+            <span class="arch-title-wrap">
+              <span class="arch-title">STRATEGIC &amp; VISION THINKING</span>
+              <span class="arch-card-desc">Connecting automation work to measurable business outcomes</span>
+            </span>
+          </span>
+          <span class="arch-chevron" aria-hidden="true">&#9660;</span>
+        </button>
+      </h3>
+      <div class="arch-body" id="arch-8-body">
         <div class="arch-body-inner">
           <div class="arch-intro">Automation without strategy is just busywork. This cluster covers the people who connect individual automations to measurable business outcomes, drive organizational will, and see the big picture&#x3a; how individual workflows fit into a larger connected system. Without these roles, teams build impressive automations that don&rsquo;t move the needle.</div>
           <div class="sub-list">
@@ -681,12 +704,15 @@ pageCss: |2
 function toggleArch(id) {
   var card = document.getElementById(id);
   var body = card.querySelector('.arch-body');
+  var trigger = card.querySelector('.arch-card-trigger');
   if (card.classList.contains('open')) {
     body.style.maxHeight = '0';
     card.classList.remove('open');
+    trigger.setAttribute('aria-expanded', 'false');
   } else {
     card.classList.add('open');
     body.style.maxHeight = body.scrollHeight + 'px';
+    trigger.setAttribute('aria-expanded', 'true');
   }
 }
 </script>

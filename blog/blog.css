@@ -52,10 +52,31 @@
 /* Nested sub-items (3rd level) */
 .blog-sidebar .sub-items .sub-items a { padding-left: 42px; font-size: 0.875rem; }
 
+/* Toggle only shows on narrow screens */
+.blog-nav-toggle { display: none; }
+
 @media (max-width: 960px) {
-  .blog-sidebar { display: none; }
   .blog-layout { display: block; }
-  .blog-main { padding: 32px 20px 48px; }
+  .blog-main { padding: 24px 20px 48px; }
+
+  /* Sidebar becomes a collapsible "Blog contents" panel above the post */
+  .blog-sidebar {
+    width: auto; position: static; max-height: none; overflow: visible;
+    padding: 12px 20px; border-right: none; border-bottom: 1px solid var(--border);
+  }
+  .blog-nav-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-height: 44px; padding: 8px 0;
+    background: none; border: 0; cursor: pointer; color: var(--text);
+    font-family: var(--ff-body); font-size: var(--fs-nav-link); font-weight: 600;
+    letter-spacing: 0.09em; text-transform: uppercase;
+  }
+  .blog-nav-toggle .chevron { font-size: 0.625rem; color: var(--muted); transition: transform 0.2s; }
+  .blog-sidebar.open .blog-nav-toggle .chevron { transform: rotate(180deg); }
+  .blog-sidebar .sidebar-inner { display: none; padding: 8px 0 12px; }
+  .blog-sidebar.open .sidebar-inner { display: block; }
+  /* 44px touch targets */
+  .blog-sidebar a { padding-top: 10px; padding-bottom: 10px; }
 }
 
 /* ── Content Typography: inherited from tokens.css (.blog-main selectors) ── */

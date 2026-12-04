@@ -9,6 +9,7 @@ pageCss: |2
         --accent-light: rgba(59,130,246,0.12);
         --accent2: #34D399;
         --score-0: #243044;
+        --track: #5B6B85;  /* unfilled slider track: 3.2:1 on --surface (WCAG 1.4.11) */
         --radius: 10px;
         --shadow: 0 2px 12px rgba(0,0,0,0.4);
       }
@@ -55,13 +56,19 @@ pageCss: |2
       .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
       .slider-row input[type=range] {
         flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px;
-        background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct,0%), var(--score-0) var(--pct,0%), var(--score-0) 100%);
-        cursor: pointer; outline: none;
+        background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct,0%), var(--track) var(--pct,0%), var(--track) 100%);
+        cursor: pointer;
       }
+      /* Focus ring comes from the global :focus-visible rule in tokens.css */
       .slider-row input[type=range]::-webkit-slider-thumb {
-        -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
-        background: var(--accent); border: 2px solid var(--surface); cursor: pointer;
+        -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
+        background: var(--accent); border: 2px solid var(--text); cursor: pointer;
       }
+      .slider-row input[type=range]::-moz-range-thumb {
+        width: 20px; height: 20px; border-radius: 50%;
+        background: var(--accent); border: 2px solid var(--text); cursor: pointer;
+      }
+      .slider-row input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: transparent; }
       .slider-labels { display: flex; justify-content: space-between; font-family: var(--ff-mono); font-size: var(--fs-assess-mono-xs); color: var(--muted); margin-bottom: 10px; letter-spacing: 0.04em; }
       .band-hint { font-family: var(--ff-mono); font-size: var(--fs-assess-hint); color: var(--muted); margin-top: 4px; font-style: normal; letter-spacing: 0.02em; }
 
@@ -102,11 +109,13 @@ pageCss: |2
       .score-chip-bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
       .score-chip-val { min-width: 18px; text-align: right; font-family: var(--ff-mono); font-weight: 500; color: var(--accent); font-size: var(--fs-assess-chip-val); }
       .member-profile { font-family: var(--ff-mono); font-size: var(--fs-assess-desc); color: var(--accent); position: relative; cursor: default; border-bottom: 1px dotted var(--accent); }
-      .member-profile:hover::after { content: attr(data-tooltip); position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 6px); background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-family: var(--ff-body); font-size: 0.8rem; white-space: nowrap; z-index: 10; pointer-events: none; }
+      .member-profile:hover::after, .member-profile:focus-visible::after { content: attr(data-tooltip); position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 6px); background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-family: var(--ff-body); font-size: 0.8rem; white-space: nowrap; z-index: 10; pointer-events: none; }
       .member-card.disabled { opacity: 0.45; }
-      .member-toggle { position: relative; width: 36px; height: 20px; flex-shrink: 0; cursor: pointer; }
-      .member-toggle:hover::before { content: attr(data-tooltip); position: absolute; right: 0; bottom: calc(100% + 6px); background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-family: var(--ff-body); font-size: 0.8rem; white-space: nowrap; z-index: 10; pointer-events: none; }
-      .member-toggle input { opacity: 0; width: 0; height: 0; }
+      .member-toggle { position: relative; width: 36px; height: 20px; flex-shrink: 0; cursor: pointer; margin: 0 4px; }
+      .member-toggle:hover::before, .member-toggle:focus-within::before { content: attr(data-tooltip); position: absolute; right: 0; bottom: calc(100% + 6px); background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-family: var(--ff-body); font-size: 0.8rem; white-space: nowrap; z-index: 10; pointer-events: none; }
+      /* Input covers the whole track so the hit area is the visible switch */
+      .member-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+      .member-toggle input:focus-visible + .toggle-track { outline: 2px solid var(--emerald); outline-offset: 3px; }
       .member-toggle .toggle-track { position: absolute; inset: 0; background: var(--border); border-radius: 10px; cursor: pointer; transition: background 0.2s; }
       .member-toggle .toggle-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: var(--text); border-radius: 50%; transition: transform 0.2s; }
       .member-toggle input:checked + .toggle-track { background: var(--accent); }
@@ -117,7 +126,7 @@ pageCss: |2
       /* ── Gap Analysis ── */
       .gap-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
       .gap-item:last-child { border-bottom: none; }
-      .gap-rank { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--ff-mono); font-size: var(--fs-assess-gap-rank); font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .gap-rank { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--ff-mono); font-size: var(--fs-assess-gap-rank); font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
       .gap-rank.low { background: var(--risk); }
       .gap-name { flex: 1; font-size: var(--fs-assess-gap-name); font-weight: 600; }
       .gap-avg { font-size: var(--fs-assess-gap-avg); color: var(--muted); }
@@ -147,7 +156,8 @@ pageCss: |2
       .about-content strong { color: var(--text); }
 
       /* ── Modal (shared) ── */
-      .info-btn { background: none; border: 1px solid var(--border); border-radius: 50%; width: 22px; height: 22px; font-family: var(--ff-body); font-size: 0.75rem; font-weight: 700; font-style: italic; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; transition: all 0.15s; }
+      .btn-sm { padding: 6px 12px; font-size: 0.8125rem; min-height: 32px; }
+      .info-btn { background: none; border: 1px solid var(--muted); border-radius: 50%; width: 28px; height: 28px; vertical-align: middle; font-family: var(--ff-body); font-size: 0.75rem; font-weight: 700; font-style: italic; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; transition: all 0.15s; }
       .info-btn:hover { color: var(--accent); border-color: var(--accent); }
       .modal-scrollable { max-height: 80vh; display: flex; flex-direction: column; }
       .modal-scrollable .modal-body { overflow-y: auto; flex: 1; }
@@ -157,7 +167,7 @@ pageCss: |2
       .modal { background: var(--surface); border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(0,0,0,0.5); width: 500px; max-width: 95vw; }
       .modal-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
       .modal-header h3 { font-family: var(--ff-display); font-size: var(--fs-assess-h2); font-weight: 400; letter-spacing: 0.05em; }
-      .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1; padding: 0 4px; }
+      .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1; width: 40px; height: 40px; margin: -8px -10px -8px 0; border-radius: 50%; }
       .modal-close:hover { color: var(--text); }
       .modal-body { padding: 20px 22px; }
       .modal-footer { padding: 14px 22px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
@@ -182,6 +192,7 @@ pageCss: |2
       .opt-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
       .opt-row:last-child { margin-bottom: 0; }
       .opt-row input { margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+      .opt-label-text { display: block; cursor: pointer; }
       .opt-label-text strong { display: block; font-size: var(--fs-assess-body); color: var(--text); cursor: pointer; }
       .opt-label-text span { font-size: var(--fs-assess-breakdown); color: var(--muted); line-height: 1.45; }
 ---
@@ -199,10 +210,10 @@ pageCss: |2
         <div class="card-header" style="border-bottom:none">
           <h2>Assessment Control <button class="info-btn" onclick="openHowtoModal()" aria-label="How to use this tool">i</button></h2>
           <div class="action-row" style="margin:0">
-            <button class="btn btn-primary" onclick="openWizard()">+ Add Assessment</button>
-            <button class="btn btn-outline-silver" onclick="importTeamJSON()">&#8679; Import</button>
-            <button class="btn btn-outline-silver" onclick="exportTeamJSON()">&#8681; Export</button>
-            <button class="btn btn-outline-silver" onclick="openPdfModal()">&#128438; Generate Report</button>
+            <button class="btn btn-primary" id="add-assessment-btn" onclick="openWizard()"><span aria-hidden="true">+ </span>Add Assessment</button>
+            <button class="btn btn-outline-silver" onclick="importTeamJSON()"><span aria-hidden="true">&#8679; </span>Import</button>
+            <button class="btn btn-outline-silver" onclick="exportTeamJSON()"><span aria-hidden="true">&#8681; </span>Export</button>
+            <button class="btn btn-outline-silver" onclick="openPdfModal()"><span aria-hidden="true">&#128438; </span>Generate Report</button>
             <button class="btn btn-danger" onclick="clearTeam()">Clear All</button>
           </div>
         </div>
@@ -217,7 +228,7 @@ pageCss: |2
       <div class="card" style="margin-bottom:16px">
         <div class="card-header"><h2>Perspectives Radar <button class="info-btn" onclick="openInterpretModal()" aria-label="Interpreting results">i</button></h2></div>
         <div class="card-body chart-wrap-body">
-          <div class="chart-wrap"><canvas id="team-chart"></canvas></div>
+          <div class="chart-wrap"><canvas id="team-chart" role="img" aria-label="Team radar chart"></canvas></div>
         </div>
       </div>
       <div class="card">
@@ -228,11 +239,11 @@ pageCss: |2
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- Add Assessment Wizard Modal -->
 <div class="modal-overlay" id="wizard-modal">
-  <div class="modal wizard-modal">
+  <div class="modal wizard-modal" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
     <div class="modal-header">
       <h3 id="wizard-title">Add Assessment</h3>
       <button class="modal-close" onclick="closeWizard()" aria-label="Close">&times;</button>
@@ -241,10 +252,10 @@ pageCss: |2
     <div class="modal-body" id="wizard-body"></div>
     <div class="modal-footer">
       <div class="wizard-footer">
-        <button class="btn btn-outline-silver" id="wizard-back" onclick="wizardBack()">&#8592; Back</button>
+        <button class="btn btn-outline-silver" id="wizard-back" onclick="wizardBack()"><span aria-hidden="true">&#8592; </span>Back</button>
         <div class="wizard-footer-right">
           <button class="btn btn-outline-silver" onclick="closeWizard()">Cancel</button>
-          <button class="btn btn-primary" id="wizard-next" onclick="wizardNext()">Next &#8594;</button>
+          <button class="btn btn-primary" id="wizard-next" onclick="wizardNext()">Next<span aria-hidden="true"> &#8594;</span></button>
         </div>
       </div>
     </div>
@@ -253,9 +264,9 @@ pageCss: |2
 
 <!-- PDF Report Modal -->
 <div class="modal-overlay" id="pdf-modal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pdf-title">
     <div class="modal-header">
-      <h3>&#128438; Generate PDF Report</h3>
+      <h3 id="pdf-title"><span aria-hidden="true">&#128438; </span>Generate PDF Report</h3>
       <button class="modal-close" onclick="closePdfModal()" aria-label="Close">&times;</button>
     </div>
     <div class="modal-body">
@@ -263,45 +274,45 @@ pageCss: |2
         <div class="opt-group-label">Individual Assessments</div>
         <div class="opt-row">
           <input type="checkbox" id="opt-individuals" checked />
-          <div class="opt-label-text">
+          <label class="opt-label-text" for="opt-individuals">
             <strong>Include individual breakdowns</strong>
             <span>Each person&#8217;s scores, radar chart, and per-dimension narrative will be included as separate pages after the team overview.</span>
-          </div>
+          </label>
         </div>
       </div>
-      <div class="opt-group">
-        <div class="opt-group-label">Explainer Depth</div>
+      <div class="opt-group" role="radiogroup" aria-labelledby="opt-depth-label">
+        <div class="opt-group-label" id="opt-depth-label">Explainer Depth</div>
         <div class="opt-row">
           <input type="radio" name="explainer-depth" id="opt-short" value="short" checked />
-          <div class="opt-label-text">
+          <label class="opt-label-text" for="opt-short">
             <strong>Short (2&#8211;3 sentences per dimension)</strong>
             <span>A concise narrative interpretation of each dimension score&#x3a; what the score means and what to do about it.</span>
-          </div>
+          </label>
         </div>
         <div class="opt-row">
           <input type="radio" name="explainer-depth" id="opt-long" value="long" />
-          <div class="opt-label-text">
+          <label class="opt-label-text" for="opt-long">
             <strong>Long (full sub-archetype breakdown)</strong>
             <span>The short narrative plus all sub-archetypes with descriptions and framework citations for every dimension.</span>
-          </div>
+          </label>
         </div>
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline-silver" onclick="closePdfModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="doGenerateReport()">&#128438; Generate Report</button>
+      <button class="btn btn-primary" onclick="doGenerateReport()"><span aria-hidden="true">&#128438; </span>Generate Report</button>
     </div>
   </div>
 </div>
 
 <!-- How to Use Modal -->
 <div class="modal-overlay" id="howto-modal">
-  <div class="modal modal-scrollable" style="width:600px">
+  <div class="modal modal-scrollable" style="width:600px" role="dialog" aria-modal="true" aria-labelledby="howto-title">
     <div class="modal-header">
-      <h3>How to Use This Tool</h3>
+      <h3 id="howto-title">How to Use This Tool</h3>
       <button class="modal-close" onclick="closeHowtoModal()" aria-label="Close">&times;</button>
     </div>
-    <div class="modal-body about-content" style="margin:0;padding:20px 22px;max-width:none">
+    <div class="modal-body about-content" tabindex="0" role="region" aria-labelledby="howto-title" style="margin:0;padding:20px 22px;max-width:none">
       <p>This web-based assessment tool lets you score individuals and teams across the 8 Archetypes of Automation. It runs entirely in your browser and no data is sent to any server.</p>
 
       <h3>Adding Assessments</h3>
@@ -332,9 +343,9 @@ pageCss: |2
 
 <!-- Interpreting Results Modal -->
 <div class="modal-overlay" id="interpret-modal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="interpret-title">
     <div class="modal-header">
-      <h3>Interpreting Team Results</h3>
+      <h3 id="interpret-title">Interpreting Team Results</h3>
       <button class="modal-close" onclick="closeInterpretModal()" aria-label="Close">&times;</button>
     </div>
     <div class="modal-body about-content" style="margin:0;padding:20px 22px;max-width:none">
@@ -349,9 +360,9 @@ pageCss: |2
 
 <!-- Scoring Bands Modal -->
 <div class="modal-overlay" id="bands-modal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bands-title">
     <div class="modal-header">
-      <h3>Reading the Gap Analysis</h3>
+      <h3 id="bands-title">Reading the Gap Analysis</h3>
       <button class="modal-close" onclick="closeBandsModal()" aria-label="Close">&times;</button>
     </div>
     <div class="modal-body about-content" style="margin:0;padding:20px 22px;max-width:none">
@@ -643,6 +654,32 @@ function buildTeamChart() {
     datasets.push({data: m.scores.slice(), fill: c[0], stroke: c[1], label: m.name || ("Eval " + (i+1))});
   }
   drawRadar("team-chart", datasets);
+  var canvas = document.getElementById("team-chart");
+  if (canvas) canvas.setAttribute("aria-label", radarSummary(datasets));
+}
+
+// Text alternative for the canvas radar: who is plotted and where the team is weakest
+function radarSummary(datasets) {
+  if (!datasets.length) return "Team radar chart. No assessments added yet.";
+  var avgs = [];
+  for (var i = 0; i < ARCHETYPES.length; i++) {
+    var sum = 0;
+    for (var j = 0; j < datasets.length; j++) sum += datasets[j].data[i];
+    avgs.push({name: ARCHETYPES[i].name, avg: sum / datasets.length});
+  }
+  avgs.sort(function(a, b) { return a.avg - b.avg; });
+  var names = datasets.map(function(d) { return d.label; }).join(", ");
+  return "Team radar chart of " + datasets.length + (datasets.length === 1 ? " person" : " people") + " (" + names + ") across 8 archetypes. " +
+    "Lowest average: " + avgs[0].name + " at " + avgs[0].avg.toFixed(1) + ". Highest: " + avgs[avgs.length - 1].name + " at " + avgs[avgs.length - 1].avg.toFixed(1) + ". " +
+    "Each person's scores are listed in their card.";
+}
+
+// Text colour for a score badge: dark ink everywhere except the deep cobalt band (all pairs >= 4.5:1)
+function scoreInk(v) { return (v >= 7 && v <= 8) ? "#fff" : "#0C1016"; }
+function bandIndex(v) { return v <= 2 ? 0 : v <= 4 ? 1 : v <= 6 ? 2 : v <= 8 ? 3 : 4; }
+// Spoken slider value, e.g. "6 out of 10: Functional, can contribute meaningfully, but with notable gaps"
+function bandText(v) {
+  return v + " out of 10: " + BAND_HINTS[bandIndex(v)].replace(/^[\d-]+: /, "").replace(" - ", ", ");
 }
 
 function scoreColor(v) {
@@ -693,7 +730,7 @@ function renderTeamMembers() {
   var list = document.getElementById("team-member-list");
   if (teamMembers.length === 0) {
     list.classList.remove("multi-col");
-    list.innerHTML = '<div class="empty-state"><div class="empty-icon">&#128101;</div>' +
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon" aria-hidden="true">&#128101;</div>' +
       '<p>No completed assessments yet...</p></div>';
     return;
   }
@@ -714,16 +751,17 @@ function renderTeamMembers() {
         '<span class="score-chip-val">' + m.scores[j] + '</span></span>';
     }
     var enabled = m.enabled !== false;
+    var who = escapeHtml(m.name || "Evaluator " + (i+1));
     html += '<div class="member-card' + (enabled ? '' : ' disabled') + '">' +
       '<div class="member-card-title">' +
-        '<span class="member-name-display" style="color:' + color + '">' + (m.name || "Evaluator " + (i+1)) + '</span>' +
-        '<span class="member-profile" data-tooltip="' + prof.desc + '">' + prof.label + '</span>' +
+        '<span class="member-name-display" style="color:' + color + '">' + who + '</span>' +
+        '<span class="member-profile" tabindex="0" data-tooltip="' + prof.desc + '">' + prof.label + '<span class="sr-only">: ' + prof.desc + '</span></span>' +
       '</div>' +
       '<div class="member-card-header">' +
         '<span class="member-total">Total: ' + total + '/80</span>' +
-        '<button class="btn btn-outline-silver" style="padding:4px 10px;font-size:0.75rem" onclick="editMember(' + i + ')">Edit</button>' +
-        '<button class="btn btn-danger" style="padding:4px 10px;font-size:0.75rem" onclick="removeMember(' + i + ')">Remove</button>' +
-        '<label class="member-toggle" data-tooltip="' + (enabled ? 'Exclude from radar and gap analysis' : 'Include in radar and gap analysis') + '"><input type="checkbox"' + (enabled ? ' checked' : '') + ' onchange="toggleMember(' + i + ')"><span class="toggle-track"></span></label>' +
+        '<button class="btn btn-outline-silver btn-sm" onclick="editMember(' + i + ')">Edit<span class="sr-only"> ' + who + '</span></button>' +
+        '<button class="btn btn-danger btn-sm" onclick="removeMember(' + i + ')">Remove<span class="sr-only"> ' + who + '</span></button>' +
+        '<label class="member-toggle" data-tooltip="' + (enabled ? 'Exclude from radar and gap analysis' : 'Include in radar and gap analysis') + '"><input type="checkbox" role="switch" aria-label="Include ' + who + ' in radar and gap analysis"' + (enabled ? ' checked' : '') + ' onchange="toggleMember(' + i + ')"><span class="toggle-track"></span></label>' +
       '</div>' +
       '<div class="member-scores">' + chips + '</div></div>';
   }
@@ -731,8 +769,17 @@ function renderTeamMembers() {
   list.classList.toggle("multi-col", teamMembers.length >= 2);
 }
 
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, function(c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
 function removeMember(i) {
+  var removed = teamMembers[i].name || "Evaluator " + (i + 1);
   teamMembers.splice(i, 1);
+  showToast("Removed: " + removed);
+  document.getElementById("add-assessment-btn").focus();
   updateTeamChart();
   saveState();
 }
@@ -741,6 +788,9 @@ function toggleMember(i) {
   teamMembers[i].enabled = teamMembers[i].enabled === false;
   updateTeamChart();
   saveState();
+  // The list re-renders, so put focus back on the same switch
+  var toggles = document.querySelectorAll("#team-member-list .member-toggle input");
+  if (toggles[i]) toggles[i].focus();
 }
 
 // ── WIZARD ─────────────────────────────────────────────────────────────────────
@@ -755,7 +805,7 @@ function openWizard() {
   wizardEditIndex = -1;
   buildWizardBody();
   renderWizardStep();
-  document.getElementById("wizard-modal").classList.add("open");
+  openDialog("wizard-modal", document.getElementById("wizard-name"));
 }
 
 function editMember(i) {
@@ -773,12 +823,10 @@ function editMember(i) {
     if (sl) sl.value = wizardScores[s];
   }
   renderWizardStep();
-  document.getElementById("wizard-modal").classList.add("open");
+  openDialog("wizard-modal", document.getElementById("wizard-name"));
 }
 
-function closeWizard() {
-  document.getElementById("wizard-modal").classList.remove("open");
-}
+function closeWizard() { closeDialog("wizard-modal"); }
 
 function buildWizardBody() {
   var body = document.getElementById("wizard-body");
@@ -805,20 +853,20 @@ function buildWizardBody() {
         '<div class="sub-item-ref">' + s.ref + '</div></div>';
     }
     html += '<div class="wizard-step" id="wiz-step-' + (i + 1) + '">';
-    html += '<div class="wizard-step-label">Step ' + (i + 2) + ' of 9 — Archetype ' + arch.id + '</div>';
+    html += '<div class="wizard-step-label" id="wiz-step-label-' + (i + 1) + '">Step ' + (i + 2) + ' of 9 — Archetype ' + arch.id + '</div>';
     html += '<div style="margin-bottom:14px">';
-    html += '<div class="archetype-name">' + arch.name + '</div>';
-    html += '<div class="archetype-desc">' + arch.description + '</div>';
+    html += '<div class="archetype-name" id="wiz-name-' + i + '">' + arch.name + '</div>';
+    html += '<div class="archetype-desc" id="wiz-desc-' + i + '">' + arch.description + '</div>';
     html += '</div>';
     html += '<div class="slider-row">';
-    html += '<span style="font-size:0.78rem;color:var(--muted)">0</span>';
-    html += '<input type="range" min="0" max="10" value="0" id="wiz-slider-' + i + '" oninput="onWizSlider(' + i + ',this.value)" style="--pct:0%" />';
-    html += '<span style="font-size:0.78rem;color:var(--muted)">10</span>';
+    html += '<span style="font-size:0.78rem;color:var(--muted)" aria-hidden="true">0</span>';
+    html += '<input type="range" min="0" max="10" value="0" id="wiz-slider-' + i + '" aria-labelledby="wiz-name-' + i + '" aria-describedby="wiz-desc-' + i + '" aria-valuetext="' + bandText(0) + '" oninput="onWizSlider(' + i + ',this.value)" style="--pct:0%" />';
+    html += '<span style="font-size:0.78rem;color:var(--muted)" aria-hidden="true">10</span>';
     html += '</div>';
-    html += '<div class="slider-labels"><span>Not a strength</span><span>Clear strength</span></div>';
-    html += '<div class="band-hint" id="wiz-hint-' + i + '">' + BAND_HINTS[0] + '</div>';
-    html += '<div style="display:flex;align-items:center;justify-content:center;margin:10px 0 6px">';
-    html += '<div class="archetype-score-badge" id="wiz-badge-' + i + '" style="width:48px;height:48px;font-size:1.3rem">0</div>';
+    html += '<div class="slider-labels" aria-hidden="true"><span>Not a strength</span><span>Clear strength</span></div>';
+    html += '<div class="band-hint" id="wiz-hint-' + i + '" aria-hidden="true">' + BAND_HINTS[0] + '</div>';
+    html += '<div style="display:flex;align-items:center;justify-content:center;margin:10px 0 6px" aria-hidden="true">';
+    html += '<div class="archetype-score-badge" id="wiz-badge-' + i + '" style="width:48px;height:48px;font-size:1.3rem;background:' + scoreColor(0) + ';color:' + scoreInk(0) + '">0</div>';
     html += '</div>';
     html += '<div class="sub-list" style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px">';
     html += '<div class="sub-list-title">Sub-Archetypes — is this person…?</div>';
@@ -836,6 +884,7 @@ function buildWizardBody() {
     dots += '<div class="wizard-progress-dot" id="wiz-dot-' + d + '"></div>';
   }
   prog.innerHTML = dots;
+  prog.setAttribute("aria-hidden", "true");
 }
 
 function onWizSlider(i, val) {
@@ -844,10 +893,11 @@ function onWizSlider(i, val) {
   var badge = document.getElementById("wiz-badge-" + i);
   badge.textContent = val;
   badge.style.background = scoreColor(val);
+  badge.style.color = scoreInk(val);
   var slider = document.getElementById("wiz-slider-" + i);
   slider.style.setProperty("--pct", (val * 10) + "%");
-  var hi = val <= 2 ? 0 : val <= 4 ? 1 : val <= 6 ? 2 : val <= 8 ? 3 : 4;
-  document.getElementById("wiz-hint-" + i).textContent = BAND_HINTS[hi];
+  slider.setAttribute("aria-valuetext", bandText(val));
+  document.getElementById("wiz-hint-" + i).textContent = BAND_HINTS[bandIndex(val)];
 }
 
 function renderWizardStep() {
@@ -872,7 +922,7 @@ function renderWizardStep() {
     nextBtn.textContent = wizardEditIndex >= 0 ? "Save Changes" : "Add to Team";
     nextBtn.className = "btn btn-success";
   } else {
-    nextBtn.innerHTML = "Next &#8594;";
+    nextBtn.innerHTML = 'Next<span aria-hidden="true"> &#8594;</span>';
     nextBtn.className = "btn btn-primary";
   }
 
@@ -882,9 +932,20 @@ function renderWizardStep() {
   } else {
     document.getElementById("wizard-title").textContent = "Archetype " + wizardStep + " of 8";
   }
+  // Slider descriptions include the step so it is announced along with the archetype
+  if (wizardStep > 0) {
+    var sl = document.getElementById("wiz-slider-" + (wizardStep - 1));
+    if (sl) sl.setAttribute("aria-describedby", "wiz-step-label-" + wizardStep + " wiz-desc-" + (wizardStep - 1));
+  }
 
   // Scroll modal body to top
   document.getElementById("wizard-body").scrollTop = 0;
+
+  // Move focus to the new step's field so keyboard and screen-reader users land on it
+  if (activeDialog) {
+    var field = document.getElementById(wizardStep === 0 ? "wizard-name" : "wiz-slider-" + (wizardStep - 1));
+    if (field) field.focus();
+  }
 }
 
 function wizardNext() {
@@ -986,38 +1047,59 @@ function showToast(msg) {
 }
 
 // ── HOW-TO MODAL ──────────────────────────────────────────────────────────────
-function openHowtoModal() {
-  document.getElementById("howto-modal").classList.add("open");
+// Shared dialog behaviour (WAI-ARIA modal dialog pattern): move focus in, make the
+// page behind inert, close on Escape, and return focus to the control that opened it.
+var activeDialog = null, dialogReturnFocus = null, inertedEls = [];
+function openDialog(id, focusEl) {
+  if (activeDialog) closeDialog(activeDialog.id);
+  var ov = document.getElementById(id);
+  dialogReturnFocus = document.activeElement;
+  activeDialog = ov;
+  ov.classList.add("open");
+  // Dialogs sit inside <main>, so walk up from the dialog and inert every sibling at each level
+  inertedEls = [];
+  for (var node = ov; node && node !== document.body; node = node.parentElement) {
+    var sibs = node.parentElement.children;
+    for (var i = 0; i < sibs.length; i++) {
+      var k = sibs[i];
+      if (k === node || k.tagName === "SCRIPT" || k.id === "toast" || k.inert) continue;
+      k.inert = true; inertedEls.push(k);
+    }
+  }
+  (focusEl || ov.querySelector(".modal-close") || ov.querySelector("button")).focus();
 }
-function closeHowtoModal() {
-  document.getElementById("howto-modal").classList.remove("open");
+function closeDialog(id) {
+  var ov = document.getElementById(id);
+  if (!ov.classList.contains("open")) return;
+  ov.classList.remove("open");
+  for (var i = 0; i < inertedEls.length; i++) inertedEls[i].inert = false;
+  inertedEls = [];
+  activeDialog = null;
+  // The opener may have been re-rendered (e.g. an Edit button); fall back to Add Assessment
+  var back = (dialogReturnFocus && document.contains(dialogReturnFocus)) ? dialogReturnFocus : document.getElementById("add-assessment-btn");
+  if (back) back.focus();
+  dialogReturnFocus = null;
 }
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape" && activeDialog) { e.preventDefault(); closeDialog(activeDialog.id); }
+});
+
+function openHowtoModal() { openDialog("howto-modal"); }
+function closeHowtoModal() { closeDialog("howto-modal"); }
 document.getElementById("howto-modal").addEventListener("click", function(e) {
   if (e.target === this) closeHowtoModal();
 });
 
 // ── PDF REPORT ────────────────────────────────────────────────────────────────
-function openPdfModal() {
-  document.getElementById("pdf-modal").classList.add("open");
-}
-function closePdfModal() {
-  document.getElementById("pdf-modal").classList.remove("open");
-}
-function openInterpretModal() {
-  document.getElementById("interpret-modal").classList.add("open");
-}
-function closeInterpretModal() {
-  document.getElementById("interpret-modal").classList.remove("open");
-}
+function openPdfModal() { openDialog("pdf-modal"); }
+function closePdfModal() { closeDialog("pdf-modal"); }
+function openInterpretModal() { openDialog("interpret-modal"); }
+function closeInterpretModal() { closeDialog("interpret-modal"); }
 document.getElementById("interpret-modal").addEventListener("click", function(e) {
   if (e.target === this) closeInterpretModal();
 });
-function openBandsModal() {
-  document.getElementById("bands-modal").classList.add("open");
-}
-function closeBandsModal() {
-  document.getElementById("bands-modal").classList.remove("open");
-}
+function openBandsModal() { openDialog("bands-modal"); }
+function closeBandsModal() { closeDialog("bands-modal"); }
 document.getElementById("bands-modal").addEventListener("click", function(e) {
   if (e.target === this) closeBandsModal();
 });
@@ -1032,7 +1114,8 @@ function generatePdfReport(includeIndiv, depth) {
   try {
     html = buildReportHtml(includeIndiv, depth);
   } catch(e) {
-    alert("Report generation error: " + e.message + "\n\n" + (e.stack || ""));
+    console.error(e);
+    alert("Sorry, the report couldn't be generated. Try again, or export your team and report the problem on GitHub.");
     return;
   }
   try {
